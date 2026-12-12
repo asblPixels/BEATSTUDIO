@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2c2f36"/>
+      <stop offset="1" stop-color="#16171a"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="10" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect x="6" y="6" width="500" height="500" rx="106" fill="none" stroke="#ffffff" stroke-opacity=".08" stroke-width="4"/>
+  <!-- 4x4 step pads: a kick on every beat, a clap on 2 and 4, offbeat hats -->
+  <g fill="#3a3d45">
+    <rect x="72"  y="72"  width="76" height="76" rx="16"/><rect x="164" y="72"  width="76" height="76" rx="16"/><rect x="256" y="72"  width="76" height="76" rx="16"/><rect x="348" y="72"  width="76" height="76" rx="16"/>
+    <rect x="72"  y="164" width="76" height="76" rx="16"/><rect x="164" y="164" width="76" height="76" rx="16"/><rect x="256" y="164" width="76" height="76" rx="16"/><rect x="348" y="164" width="76" height="76" rx="16"/>
+    <rect x="72"  y="256" width="76" height="76" rx="16"/><rect x="164" y="256" width="76" height="76" rx="16"/><rect x="256" y="256" width="76" height="76" rx="16"/><rect x="348" y="256" width="76" height="76" rx="16"/>
+    <rect x="72"  y="348" width="76" height="76" rx="16"/><rect x="164" y="348" width="76" height="76" rx="16"/><rect x="256" y="348" width="76" height="76" rx="16"/><rect x="348" y="348" width="76" height="76" rx="16"/>
+  </g>
+  <g fill="#ff6a1a" filter="url(#glow)">
+    <rect x="72"  y="348" width="76" height="76" rx="16"/><rect x="164" y="348" width="76" height="76" rx="16"/><rect x="256" y="348" width="76" height="76" rx="16"/><rect x="348" y="348" width="76" height="76" rx="16"/>
+    <rect x="164" y="256" width="76" height="76" rx="16"/><rect x="348" y="256" width="76" height="76" rx="16"/>
+    <rect x="72"  y="164" width="76" height="76" rx="16"/><rect x="256" y="164" width="76" height="76" rx="16"/>
+    <rect x="256" y="72"  width="76" height="76" rx="16"/>
+  </g>
+  <rect x="164" y="72" width="76" height="76" rx="16" fill="#ffd2b0"/>
+  <rect x="164" y="72" width="76" height="12" rx="6" fill="#fff3e8"/>
+</svg>
