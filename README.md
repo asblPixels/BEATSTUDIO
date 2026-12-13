@@ -14,26 +14,37 @@
 
 Beat Studio sert à composer des **boucles** de 1, 2 ou 4 mesures, du hardstyle à la techno en passant par la trance. Tout le son est fabriqué en direct par le navigateur (Web Audio). Il n'y a ni serveur, ni compte, ni installation.
 
+### Démarrage en un clic
+- **14 styles** : Hardstyle, Rawstyle, Uptempo, Hardcore, Jumpstyle, Techno, Trance, House, Drum & Bass, Dubstep, Trap, Lo-fi, Future bass, Darksynth.
+- Un style règle tout d'un coup : tempo, tonalité, gamme, rythme, kit de batterie, kick, synthés, et il écrit les notes. La lecture démarre tout de suite.
+- **New idea** : nouvelle grille d'accords, nouveau rythme et nouvelles mélodies dans le même style. Les sons et les réglages du mixeur sont gardés.
+- Un bandeau d'aide en 4 étapes s'affiche à la première ouverture.
+
 ### Batterie
 - 8 sons synthétisés : kick, snare, clap, hi-hats fermé et ouvert, tom, rim, cowbell.
 - Séquenceur 16 pas par mesure.
 - **Vélocité par pas** : 1 clic = coup normal, 2 = accent, 3 = coup fantôme, 4 = effacer.
 - 8 rythmes prêts à l'emploi (Four on the floor, Hardstyle, Uptempo, Techno, Breakbeat…).
+- **4 kits** : Classic, 808, Hard, Lo-fi.
+- **Copy bar to all** recopie la mesure affichée sur toutes les autres.
 
 ### Générateur de kick
 - Pitch de départ et d'arrivée, sweep, decay, click, forme d'onde.
-- 7 presets : 909, 808 long, Techno, Hardstyle, Gabber, Uptempo, Lo-fi.
+- 11 presets : 909, 808 long, Techno, Hardstyle, Gabber, Uptempo, Lo-fi, Raw, Punch, House, DnB.
 - Forme d'onde affichée en direct.
 
 ### Synthés
 - Jusqu'à 8 synthés polyphoniques : 2 oscillateurs, unisson jusqu'à 7 voix en stéréo large, oscillateur sub, filtre 24 dB avec enveloppe, coupe-bas, enveloppe ADSR.
-- 11 presets : Hardstyle lead, Euphoric supersaw, Raw screech, Uptempo lead, Trance pluck, Rave stab, Future chords, Ambient pad, Reese bass, Hard offbeat bass, Deep sub.
+- Module **Modulation** : enveloppe de hauteur (montée ou chute de pitch) et **LFO calé sur le tempo** qui agit sur le filtre (wobble), le volume ou le pitch (vibrato).
+- 19 presets : Hardstyle lead, Euphoric supersaw, Raw screech, Uptempo lead, Hoover, Trance pluck, Rave stab, Future chords, Ambient pad, Soft keys, House organ, Bell pluck, Acid line, Reese bass, Wobble bass, 808 bass, Saw bass, Hard offbeat bass, Deep sub.
 
 ### Piano roll
-- Dessiner, déplacer, allonger ou effacer des notes. Accords en un clic : majeur, mineur, power, mineur 7.
+- Dessiner, déplacer, allonger ou effacer des notes. Accords en un clic : triade ou septième dans la tonalité, majeur, mineur, power, mineur 7.
+- **Snap to key** : les notes dessinées restent dans la gamme.
+- Changer la tonalité transpose toutes les notes ; changer la gamme recale les notes dessus.
 - **Ligne de vélocité** sous la grille et bouton **Humanize**.
 - Gamme surlignée et notes des autres pistes en transparence.
-- **Générateur** dans la tonalité choisie : mélodie construite à partir d'un motif, accords enchaînés au plus court, arpège, basse offbeat, rolling bass, sub.
+- **Générateur** dans la tonalité choisie, sur la même grille d'accords pour toutes les pistes : mélodie à partir d'un motif, accords tenus, stabs, accords à 7e, arpège, acid, basse offbeat, rolling, pulsée en double croches, house, longue, 808, wobble, sub. Chaque son choisit le bon générateur tout seul.
 
 ### Samples
 - Glisser-déposer de fichiers **WAV, MP3, OGG, FLAC ou M4A**, ou bouton « Add sample ».
@@ -42,12 +53,19 @@ Beat Studio sert à composer des **boucles** de 1, 2 ou 4 mesures, du hardstyle 
 - Les samples sont gardés dans le navigateur, sur l'appareil utilisé.
 
 ### Mixeur et effets
-- Par piste : volume, distorsion (soft, hard, fold, crush), envoi de réverb, envoi de delay ping-pong, **sidechain** sur le kick.
+- Par piste : volume, **panoramique**, **filtre DJ** (à gauche passe-bas, à droite passe-haut), envoi de réverb, envoi de delay ping-pong, **sidechain** sur le kick.
+- Sous « More » : drive, type de distorsion (soft, hard, fold, crush), égaliseur grave et aigu ±12 dB.
+- Double-clic sur un curseur pour le remettre à zéro.
 - Bus master : compresseur de liaison, limiteur et écrêtage doux.
 
 ### Export
 - **WAV** stéréo 24 bits / 44,1 kHz. La boucle se raccorde sans coupure : la queue de la réverb et du delay est déjà présente au début du fichier.
 - **MP3** 320 kbps, pratique pour partager ou écouter sur téléphone.
+
+### Outils
+- **Tap** : taper le tempo au clic.
+- Passer de 1 à 2 ou 4 mesures recopie la boucle au lieu de laisser du vide.
+- Menu **More** : métronome, taille du buffer audio, enregistrer et ouvrir un fichier projet (.json, sans les samples), réafficher l'aide, tout effacer.
 
 ## Raccourcis clavier
 
