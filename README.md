@@ -44,7 +44,15 @@ Beat Studio sert à composer des **boucles** de 1, 2 ou 4 mesures, du hardstyle 
 - Changer la tonalité transpose toutes les notes ; changer la gamme recale les notes dessus.
 - **Ligne de vélocité** sous la grille et bouton **Humanize**.
 - Gamme surlignée et notes des autres pistes en transparence.
+- Sur écran tactile : **glisser** fait défiler la grille, **toucher** ajoute ou efface une note, **appui long** puis glisser déplace ou allonge une note.
 - **Générateur** dans la tonalité choisie, sur la même grille d'accords pour toutes les pistes : mélodie à partir d'un motif, accords tenus, stabs, accords à 7e, arpège, acid, basse offbeat, rolling, pulsée en double croches, house, longue, 808, wobble, sub. Chaque son choisit le bon générateur tout seul.
+
+### Morceau : patterns et ligne du temps
+- Un projet contient plusieurs **patterns** (Drop, Intro, Break…). Chacun a ses propres pas de batterie, notes et samples ; les sons et le mixeur sont communs.
+- Onglet **Song** : choisir un pattern, puis toucher la ligne du temps pour le poser. Toucher un bloc sélectionne son pattern ; le toucher encore le retire. Appui long (ou glisser à la souris) pour le déplacer, clic droit pour l'effacer. Six pistes : les patterns empilés jouent ensemble.
+- **Make a song from this loop** : crée Intro, Break et Build-up à partir de ta boucle et les place en morceau d'environ 48 mesures. Il ne reste qu'à retoucher.
+- Bouton **Pattern / Song** à côté de Play : joue la boucle en cours ou tout le morceau. Toucher la règle pendant la lecture saute à cette mesure.
+- New pattern, Clone, Delete pattern, et renommer le pattern dans le champ Name.
 
 ### Samples
 - Glisser-déposer de fichiers **WAV, MP3, OGG, FLAC ou M4A**, ou bouton « Add sample ».
@@ -61,6 +69,7 @@ Beat Studio sert à composer des **boucles** de 1, 2 ou 4 mesures, du hardstyle 
 ### Export
 - **WAV** stéréo 24 bits / 44,1 kHz. La boucle se raccorde sans coupure : la queue de la réverb et du delay est déjà présente au début du fichier.
 - **MP3** 320 kbps, pratique pour partager ou écouter sur téléphone.
+- En mode **Song**, l'export contient tout le morceau, avec la fin de la réverb.
 
 ### Outils
 - **Tap** : taper le tempo au clic.
