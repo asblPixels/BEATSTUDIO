@@ -15,7 +15,7 @@ for d in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
 done
 javac --release 8 -nowarn -classpath "$SDK" -d build/classes src/be/asblpixels/beatstudio/*.java 2>&1 | grep -v "^warning\|^Note\|options" || true
 dalvik-exchange --dex --min-sdk-version=21 --output=build/classes.dex build/classes
-aapt package -f -M AndroidManifest.xml -S build/res -A build/assets -I "$SDK" -F build/unsigned.apk
+aapt package -f -0 arsc -M AndroidManifest.xml -S build/res -A build/assets -I "$SDK" -F build/unsigned.apk
 (cd build && aapt add unsigned.apk classes.dex >/dev/null)
 zipalign -f -p 4 build/unsigned.apk build/aligned.apk
 [ -f "$KS" ] || keytool -genkeypair -keystore "$KS" -alias beatstudio -keyalg RSA -keysize 2048 -validity 10000 \

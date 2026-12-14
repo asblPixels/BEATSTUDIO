@@ -6,7 +6,12 @@ import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
 import android.util.Base64;
+import android.view.View;
+import android.view.WindowInsets;
 import android.view.WindowManager;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
+import android.widget.FrameLayout;
 import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
@@ -16,9 +21,11 @@ import android.webkit.WebViewClient;
 import android.widget.Toast;
 import java.io.OutputStream;
 
-/* Beat Studio in a WebView: the page lives in assets, so the app works offline. */
+/* Beat Studio in a WebView. The page lives in assets and is served on a private https address,
+   so it works offline and keeps its storage like a normal website. */
 public class MainActivity extends Activity {
     private static final int PICK = 1, SAVE = 2;
+    private static final String HOST = "appassets.androidplatform.net";
     private WebView web;
     private ValueCallback<Uri[]> picker;
     private byte[] pending;
@@ -39,9 +46,18 @@ public class MainActivity extends Activity {
         web.setWebViewClient(new WebViewClient() {
             @Override
             public boolean shouldOverrideUrlLoading(WebView v, String url) {
-                if (url.startsWith("file:")) return false;
+                if (HOST.equals(Uri.parse(url).getHost())) return false;
                 try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); } catch (Exception e) { }
                 return true;
+            }
+            @Override
+            public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
+                Uri u = r.getUrl();
+                if (!HOST.equals(u.getHost())) return null;
+                String path = u.getPath() == null || u.getPath().equals("/") ? "index.html" : u.getPath().substring(1);
+                String mime = path.endsWith(".html") ? "text/html" : path.endsWith(".js") ? "application/javascript" : path.endsWith(".svg") ? "image/svg+xml" : path.endsWith(".png") ? "image/png" : "application/octet-stream";
+                try { return new WebResourceResponse(mime, "utf-8", getAssets().open(path)); }
+                catch (Exception e) { return new WebResourceResponse("text/plain", "utf-8", 404, "Not found", null, null); }
             }
         });
         web.setWebChromeClient(new WebChromeClient() {
@@ -59,9 +75,19 @@ public class MainActivity extends Activity {
             }
         });
         web.addJavascriptInterface(new Bridge(), "BeatAndroid");
-        setContentView(web);
+        FrameLayout root = new FrameLayout(this);
+        root.setBackgroundColor(Color.parseColor("#16171A"));
+        root.addView(web);
+        /* Android 15 draws apps edge to edge: keep the page clear of the status and navigation bars */
+        root.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() {
+            public WindowInsets onApplyWindowInsets(View v, WindowInsets in) {
+                v.setPadding(in.getSystemWindowInsetLeft(), in.getSystemWindowInsetTop(), in.getSystemWindowInsetRight(), in.getSystemWindowInsetBottom());
+                return in.consumeSystemWindowInsets();
+            }
+        });
+        setContentView(root);
         if (state != null) web.restoreState(state);
-        else web.loadUrl("file:///android_asset/index.html");
+        else web.loadUrl("https://" + HOST + "/index.html");
     }
 
     class Bridge {

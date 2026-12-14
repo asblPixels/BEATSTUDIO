@@ -69,7 +69,7 @@ Beat Studio sert à composer des **boucles** de 1, 2 ou 4 mesures, du hardstyle 
 
 ## Application Android
 
-**[Télécharger BeatStudio.apk](BeatStudio.apk)** (Android 5 ou plus récent, environ 150 Ko).
+**[Télécharger BeatStudio.apk](BeatStudio.apk)** (Android 5 ou plus récent, environ 155 Ko, compatible Android 15 et 16).
 
 - L'appli contient toute la page : elle marche **hors ligne**, l'export MP3 compris.
 - Les exports WAV / MP3 et les fichiers projet passent par la fenêtre « Enregistrer sous » d'Android : on choisit le dossier.
