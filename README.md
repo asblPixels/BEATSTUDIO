@@ -1,141 +1,423 @@
-<p align="center"><img src="icon-512.png" width="128" alt="Icône de Beat Studio"></p>
+<p align="center"><img src="icon-512.png" width="140" alt="Icône de Beat Studio"></p>
 
 <h1 align="center">Beat Studio</h1>
 
-<p align="center">Un mini studio de production musicale qui tourne dans le navigateur.<br>Batterie, synthés, piano roll, samples, mixeur et export WAV / MP3, sans rien installer.</p>
+<p align="center"><b>Le studio de production qui tient dans un onglet.</b><br>
+De l'idée au morceau fini en quelques minutes : batterie, synthés, piano roll, samples, mixeur, ligne du temps et export WAV / MP3.<br>
+Sur ordinateur, tablette et téléphone. Gratuit, sans compte, sans installation.</p>
 
-<p align="center"><b><a href="https://asblpixels.github.io/BEATSTUDIO/">Ouvrir Beat Studio</a></b></p>
+<p align="center">
+<a href="https://asblpixels.github.io/BEATSTUDIO/"><b>▶ Ouvrir Beat Studio dans le navigateur</b></a>
+&nbsp;·&nbsp;
+<a href="BeatStudio.apk"><b>⬇ Télécharger l'appli Android</b></a>
+</p>
 
-![Beat Studio en cours de lecture](screenshot.png)
+<p align="center">
+<img alt="Prix : gratuit" src="https://img.shields.io/badge/prix-gratuit-2ec4b6">
+<img alt="Licence : CC0" src="https://img.shields.io/badge/licence-CC0-ff6b1a">
+<img alt="Plateformes : Web et Android" src="https://img.shields.io/badge/plateformes-Web%20%7C%20Android-555">
+<img alt="Installation : aucune" src="https://img.shields.io/badge/installation-aucune-555">
+</p>
+
+![Beat Studio : la ligne du temps d'un morceau complet](docs/song.jpg)
 
 ---
 
-## Ce que ça fait
+## Sommaire
 
-Beat Studio sert à composer des **boucles** de 1, 2 ou 4 mesures, du hardstyle à la techno en passant par la trance. Tout le son est fabriqué en direct par le navigateur (Web Audio). Il n'y a ni serveur, ni compte, ni installation.
+- [Pourquoi Beat Studio](#pourquoi-beat-studio)
+- [Ton premier morceau en 60 secondes](#ton-premier-morceau-en-60-secondes)
+- [Tous les modules en détail](#tous-les-modules-en-détail)
+- [Méthodes de travail](#méthodes-de-travail)
+- [Ordinateur, tablette, téléphone](#ordinateur-tablette-téléphone)
+- [Application Android](#application-android)
+- [Raccourcis et gestes](#raccourcis-et-gestes)
+- [Fiche technique](#fiche-technique)
+- [Questions fréquentes](#questions-fréquentes)
+- [Limites connues](#limites-connues)
+- [Pour les développeurs](#pour-les-développeurs)
+- [Licence](#licence)
 
-### Démarrage en un clic
-- **14 styles** : Hardstyle, Rawstyle, Uptempo, Hardcore, Jumpstyle, Techno, Trance, House, Drum & Bass, Dubstep, Trap, Lo-fi, Future bass, Darksynth.
-- Un style règle tout d'un coup : tempo, tonalité, gamme, rythme, kit de batterie, kick, synthés, et il écrit les notes. La lecture démarre tout de suite.
-- **New idea** : nouvelle grille d'accords, nouveau rythme et nouvelles mélodies dans le même style. Les sons et les réglages du mixeur sont gardés.
-- Un bandeau d'aide en 4 étapes s'affiche à la première ouverture.
+---
 
-### Batterie
-- 8 sons synthétisés : kick, snare, clap, hi-hats fermé et ouvert, tom, rim, cowbell.
-- Séquenceur 16 pas par mesure.
-- **Vélocité par pas** : 1 clic = coup normal, 2 = accent, 3 = coup fantôme, 4 = effacer.
-- 8 rythmes prêts à l'emploi (Four on the floor, Hardstyle, Uptempo, Techno, Breakbeat…).
+## Pourquoi Beat Studio
+
+Les logiciels de musique assistée par ordinateur sont puissants, mais il faut les installer, payer une licence et passer des heures à apprendre avant d'entendre le premier son. **Beat Studio fait l'inverse.**
+
+| | |
+|---|---|
+| ⚡ **Du son en un clic** | Choisis un style : tempo, tonalité, batterie, basse, accords et mélodie sont prêts, et la lecture démarre. Tu pars d'une boucle qui sonne, pas d'une page blanche. |
+| 🎛️ **Un vrai studio** | Séquenceur de batterie, générateur de kick, synthés polyphoniques, piano roll, samples, mixeur avec sidechain, et une ligne du temps pour monter le morceau. |
+| 🎚️ **Un son actuel** | Supersaws à 7 voix, filtres 24 dB, LFO calé sur le tempo, distorsion, réverb, delay ping-pong, bus master compressé et limité. |
+| 🎼 **Impossible de jouer faux** | *Snap to key*, accords dans la tonalité en un clic, générateurs de mélodie et de basse qui suivent la grille d'accords. |
+| 📱 **Partout** | Navigateur sur PC, Mac, Linux ou Chromebook, tablette, téléphone, et une appli Android qui marche hors ligne. |
+| 💾 **Prêt à partager** | Export WAV 24 bits pour travailler, MP3 320 kbps pour les réseaux et le téléphone. |
+| 🔒 **Rien ne quitte ton appareil** | Ni compte, ni serveur, ni pub, ni pistage. Ton projet reste dans ton navigateur. |
+| 🆓 **Libre et gratuit** | Domaine public (CC0). Utilise-le, modifie-le, partage-le, en classe comme en studio. |
+
+**Pour qui ?**
+- **Débutants et curieux** : un résultat qui sonne dès la première minute, et tout s'apprend en touchant.
+- **Producteurs** : un carnet de croquis rapide pour noter une idée de drop n'importe où, puis l'exporter en WAV vers ton logiciel habituel.
+- **Écoles, ateliers, maisons de jeunes** : rien à installer sur les postes, ça tourne sur des PC modestes et sur les téléphones des élèves.
+- **DJ** : fabriquer une intro, un outil rythmique ou un edit au bon tempo, en quelques minutes.
+
+---
+
+## Ton premier morceau en 60 secondes
+
+1. **Ouvre Beat Studio** et choisis un **Style**, par exemple *Hardstyle*. Ça joue déjà.
+2. Pas convaincu ? Appuie sur **New idea** jusqu'à ce qu'une boucle te plaise : nouveaux accords, nouveau rythme, nouvelles mélodies, dans le même style.
+3. Personnalise : touche des cases de la batterie, dessine des notes dans **Piano roll**, change un son dans **Synth**.
+4. Ouvre l'onglet **Song** et appuie sur **Make a song from this loop**. Beat Studio crée une Intro, un Break et un Build-up à partir de ta boucle, et les place sur la ligne du temps.
+5. Le bouton à côté de Play passe sur **Song** : tu écoutes le morceau entier.
+6. **Export WAV** ou **Export MP3** : ton morceau complet est enregistré.
+
+C'est tout. La suite de cette page explique chaque bouton en détail.
+
+---
+
+## Tous les modules en détail
+
+### 1. Styles et New idea
+
+**14 styles** prêts à jouer :
+
+| Hard dance | Électro | Bass music | Ambiances |
+|---|---|---|---|
+| Hardstyle | Techno | Drum & Bass | Lo-fi |
+| Rawstyle | Trance | Dubstep | Future bass |
+| Uptempo | House | Trap | Darksynth |
+| Hardcore | | | |
+| Jumpstyle | | | |
+
+Un style règle **tout d'un coup** : tempo, tonalité, gamme, swing, rythme de batterie, kit, kick, synthés et mixage. Il **écrit aussi les notes** de chaque piste, et la lecture démarre tout de suite.
+
+**New idea** compose une variation dans le même style : nouvelle grille d'accords, nouveau rythme, nouvelles mélodies. Tes sons et ton mixage sont gardés. C'est le bouton anti-page blanche.
+
+À la première ouverture, un bandeau **Start here** résume la marche à suivre en 4 étapes.
+
+### 2. Batterie (Channel rack)
+
+- **8 sons synthétisés** : kick, snare, clap, charleston fermée et ouverte, tom, rim, cowbell.
+- Séquenceur de **16 pas par mesure**, boucles de **1, 2 ou 4 mesures**.
+- **Vélocité par pas**, sans menu : 1 clic = coup normal, 2 = **accent**, 3 = **coup fantôme**, 4 = effacer.
+- **8 rythmes** prêts à l'emploi : Four on the floor, Hardstyle, Uptempo, Techno, Breakbeat, etc.
 - **4 kits** : Classic, 808, Hard, Lo-fi.
 - **Copy bar to all** recopie la mesure affichée sur toutes les autres.
+- Le point à gauche de chaque piste la **coupe ou la rallume**.
+- Les synthés et samples apparaissent aussi dans la grille, avec un aperçu de leurs notes. Un clic dessus ouvre leur éditeur.
 
-### Générateur de kick
-- Pitch de départ et d'arrivée, sweep, decay, click, forme d'onde.
-- 11 presets : 909, 808 long, Techno, Hardstyle, Gabber, Uptempo, Lo-fi, Raw, Punch, House, DnB.
-- Forme d'onde affichée en direct.
+### 3. Générateur de kick
 
-### Synthés
-- Jusqu'à 8 synthés polyphoniques : 2 oscillateurs, unisson jusqu'à 7 voix en stéréo large, oscillateur sub, filtre 24 dB avec enveloppe, coupe-bas, enveloppe ADSR.
-- Module **Modulation** : enveloppe de hauteur (montée ou chute de pitch) et **LFO calé sur le tempo** qui agit sur le filtre (wobble), le volume ou le pitch (vibrato).
-- 19 presets : Hardstyle lead, Euphoric supersaw, Raw screech, Uptempo lead, Hoover, Trance pluck, Rave stab, Future chords, Ambient pad, Soft keys, House organ, Bell pluck, Acid line, Reese bass, Wobble bass, 808 bass, Saw bass, Hard offbeat bass, Deep sub.
+![Générateur de kick](docs/kick.jpg)
 
-### Piano roll
-- Dessiner, déplacer, allonger ou effacer des notes. Accords en un clic : triade ou septième dans la tonalité, majeur, mineur, power, mineur 7.
-- **Snap to key** : les notes dessinées restent dans la gamme.
-- Changer la tonalité transpose toutes les notes ; changer la gamme recale les notes dessus.
-- **Ligne de vélocité** sous la grille et bouton **Humanize**.
-- Gamme surlignée et notes des autres pistes en transparence.
-- Sur écran tactile : **glisser** fait défiler la grille, **toucher** ajoute ou efface une note, **appui long** puis glisser déplace ou allonge une note.
-- **Générateur** dans la tonalité choisie, sur la même grille d'accords pour toutes les pistes : mélodie à partir d'un motif, accords tenus, stabs, accords à 7e, arpège, acid, basse offbeat, rolling, pulsée en double croches, house, longue, 808, wobble, sub. Chaque son choisit le bon générateur tout seul.
+Le kick est le cœur d'un morceau électronique : il a son propre module.
 
-### Morceau : patterns et ligne du temps
-- Un projet contient plusieurs **patterns** (Drop, Intro, Break…). Chacun a ses propres pas de batterie, notes et samples ; les sons et le mixeur sont communs.
-- Onglet **Song** : choisir un pattern, puis toucher la ligne du temps pour le poser. Toucher un bloc sélectionne son pattern ; le toucher encore le retire. Appui long (ou glisser à la souris) pour le déplacer, clic droit pour l'effacer. Six pistes : les patterns empilés jouent ensemble.
-- **Make a song from this loop** : crée Intro, Break et Build-up à partir de ta boucle et les place en morceau d'environ 48 mesures. Il ne reste qu'à retoucher.
-- Bouton **Pattern / Song** à côté de Play : joue la boucle en cours ou tout le morceau. Toucher la règle pendant la lecture saute à cette mesure.
-- New pattern, Clone, Delete pattern, et renommer le pattern dans le champ Name.
+- Réglages : **pitch de départ et d'arrivée**, **sweep** (vitesse de la chute), **decay**, **click** d'attaque, forme d'onde.
+- **11 presets** : 909, 808 long, Techno, Hardstyle, Gabber, Uptempo, Lo-fi, Raw, Punch, House, DnB.
+- La **forme d'onde s'affiche en direct** : tu vois ce que tu entends.
+- Comme toutes les pistes, il passe par la **distorsion** du mixeur pour les kicks hardstyle et gabber.
 
-### Samples
-- Glisser-déposer de fichiers **WAV, MP3, OGG, FLAC ou M4A**, ou bouton « Add sample ».
-- Découpe du début et de la fin sur la forme d'onde, pitch, fondus, lecture à l'envers, calage sur le tempo, « cut itself ».
-- Deux modes : **coup simple** dans la grille de pas, ou **mélodique** dans le piano roll (vocal chops).
-- Les samples sont gardés dans le navigateur, sur l'appareil utilisé.
+### 4. Synthés
 
-### Mixeur et effets
-- Par piste : volume, **panoramique**, **filtre DJ** (à gauche passe-bas, à droite passe-haut), envoi de réverb, envoi de delay ping-pong, **sidechain** sur le kick.
-- Sous « More » : drive, type de distorsion (soft, hard, fold, crush), égaliseur grave et aigu ±12 dB.
-- Double-clic sur un curseur pour le remettre à zéro.
-- Bus master : compresseur de liaison, limiteur et écrêtage doux.
+![Éditeur de synthé](docs/synth.jpg)
 
-### Export
-- **WAV** stéréo 24 bits / 44,1 kHz. La boucle se raccorde sans coupure : la queue de la réverb et du delay est déjà présente au début du fichier.
-- **MP3** 320 kbps, pratique pour partager ou écouter sur téléphone.
-- En mode **Song**, l'export contient tout le morceau, avec la fin de la réverb.
+- Jusqu'à **8 synthés polyphoniques** dans un projet.
+- **2 oscillateurs** et un **sub**, **unisson jusqu'à 7 voix** étalées en stéréo : le son *supersaw* des leads euphoriques.
+- **Filtre 24 dB** avec enveloppe, **coupe-bas**, enveloppe de volume **ADSR**.
+- Module **Modulation** :
+  - **enveloppe de hauteur** pour les montées et chutes de pitch (screech, laser, basse percussive) ;
+  - **LFO calé sur le tempo** vers le filtre (*wobble*), le volume ou le pitch (*vibrato*).
+- **19 presets** :
 
-### Outils
-- **Tap** : taper le tempo au clic.
-- Passer de 1 à 2 ou 4 mesures recopie la boucle au lieu de laisser du vide.
-- Menu **More** : métronome, taille du buffer audio, enregistrer et ouvrir un fichier projet (.json, sans les samples), réafficher l'aide, tout effacer.
+| Leads | Accords et pads | Basses |
+|---|---|---|
+| Hardstyle lead | Future chords | Acid line |
+| Euphoric supersaw | Ambient pad | Reese bass |
+| Raw screech | Soft keys | Wobble bass |
+| Uptempo lead | House organ | 808 bass |
+| Hoover | Rave stab | Saw bass |
+| Trance pluck | Bell pluck | Hard offbeat bass |
+| | | Deep sub |
+
+### 5. Piano roll
+
+![Piano roll](docs/pianoroll.jpg)
+
+- **Dessine, déplace, allonge ou efface** des notes, à la souris ou au doigt.
+- **Accords en un clic** : triade ou septième dans la tonalité, ou forme fixe (majeur, mineur, power, mineur 7).
+- **Snap to key** : les notes dessinées tombent toujours dans la gamme.
+- **Changer la tonalité transpose tout le projet**, tous patterns compris. Changer la gamme recale les notes dessus.
+- **Ligne de vélocité** sous la grille, et bouton **Humanize** pour un jeu plus vivant.
+- Gamme surlignée, et **notes des autres pistes en transparence** pour caler la basse sur les accords.
+- **Générateur** dans la tonalité, sur une grille d'accords commune à toutes les pistes : mélodie à motif, accords tenus, stabs, accords à 7e, arpège, acid, basse offbeat, rolling, pulsée, house, longue, 808, wobble, sub. **Chaque son choisit le bon générateur tout seul.**
+- Sur écran tactile, la grille **défile au doigt** (voir [Raccourcis et gestes](#raccourcis-et-gestes)).
+
+### 6. Samples
+
+- **Glisser-déposer** de fichiers **WAV, MP3, OGG, FLAC ou M4A** n'importe où sur la page, ou bouton **Add sample**.
+- **Découpe** du début et de la fin sur la forme d'onde, **pitch**, **fondus**, **lecture à l'envers**, **calage sur le tempo**, **cut itself** (un coup coupe le précédent).
+- Deux modes :
+  - **coup simple** dans la grille de pas (one-shots, effets, voix parlées) ;
+  - **mélodique** dans le piano roll (*vocal chops*, sample joué au clavier).
+- Les samples restent dans le navigateur de l'appareil d'une session à l'autre.
+
+### 7. Mixeur et effets
+
+![Mixeur](docs/mixer.jpg)
+
+Chaque piste a sa tranche :
+
+- **Volume** et **panoramique**.
+- **Filtre DJ** en un seul curseur : à gauche passe-bas, à droite passe-haut.
+- Envois vers la **réverb** et le **delay ping-pong**.
+- **Sidechain** sur le kick : l'effet de « pompe » indispensable en électro.
+- Sous **More** : **drive** et type de distorsion (*soft, hard, fold, crush*), égaliseur **grave et aigu ±12 dB**.
+- **Double-clic** sur un curseur pour le remettre à zéro.
+
+**Bus master** : compresseur de liaison (*glue*), limiteur et écrêtage doux. Le son sort fort et propre, sans saturation numérique.
+
+### 8. Patterns et ligne du temps (Song)
+
+La boucle devient un **morceau complet**, comme dans la *playlist* des logiciels de studio.
+
+**Les patterns**
+- Un projet contient plusieurs **patterns** : Intro, Drop, Break, Build-up… Chacun a ses pas de batterie, ses notes et ses samples. Les sons et le mixage sont communs, donc le morceau reste cohérent.
+- Les **pastilles de couleur** en haut de l'onglet Song choisissent le pattern à éditer. Le même choix existe en tête du Channel rack.
+- **New pattern** (vide), **Clone** (copie pour faire une variation), **Delete pattern**, et le champ **Name** pour renommer.
+
+**La ligne du temps (6 pistes)**
+- Toucher un endroit vide **pose** le pattern choisi.
+- Toucher un bloc **sélectionne** son pattern : la batterie et le piano roll l'éditent aussitôt.
+- Le toucher une deuxième fois le **retire**.
+- **Appui long** (ou glisser à la souris) pour le **déplacer** ; clic droit pour l'effacer.
+- Les patterns empilés sur plusieurs pistes **jouent en même temps**.
+- Chaque bloc montre la couleur de son pattern et un aperçu de son kick et de sa caisse claire.
+- La durée du morceau (en mesures et en minutes) s'affiche en direct.
+
+**Make a song from this loop**
+
+À partir de ta boucle, qui devient le **Drop**, Beat Studio fabrique :
+
+| Partie | Contenu |
+|---|---|
+| **Intro** | charlestons, clap et percussions, accords ; ni kick, ni basse |
+| **Break** | accords et mélodie seuls, sans batterie |
+| **Build-up** | charlestons, clap, accords et mélodie, **roulement de caisse claire** sur la dernière mesure |
+
+Puis il les arrange en un morceau de **48 mesures** :
+
+`Intro 8` → `Drop 8` → `Break 8` → `Build-up 4` → `Drop 16` → `Outro 4`
+
+Il ne reste qu'à retoucher.
+
+**Lecture**
+- Bouton **Pattern / Song** à côté de Play : écouter la boucle en cours ou le morceau entier.
+- Pendant la lecture, **toucher la règle** saute à cette mesure.
+
+### 9. Export WAV et MP3
+
+| Format | Qualité | Usage |
+|---|---|---|
+| **WAV** | stéréo, 24 bits, 44,1 kHz | Mastering, import dans un autre logiciel, DJ |
+| **MP3** | 320 kbps | Partage, réseaux sociaux, écoute sur téléphone |
+
+- En mode **Pattern**, la boucle exportée se **raccorde sans coupure** : la queue de la réverb et du delay est déjà placée au début du fichier. Elle tourne en boucle parfaite dans un sampler.
+- En mode **Song**, l'export contient **tout le morceau**, avec la fin naturelle de la réverb. Un pourcentage indique l'avancement du rendu.
+- Les fichiers sont nommés automatiquement avec le tempo, la tonalité et la longueur, par exemple `song-150bpm-Am-48bars.wav`.
+
+### 10. Outils
+
+- **Tap** : tape le tempo en rythme.
+- **Rec** : pendant la lecture, ce que tu joues au clavier s'enregistre dans la boucle.
+- **Undo**, ou `Ctrl` + `Z`.
+- Passer de 1 à 2 ou 4 mesures **recopie la boucle** au lieu de laisser du vide.
+- Menu **More** :
+  - **métronome** ;
+  - **taille du buffer audio** (stable ou faible latence) ;
+  - **Save project file** et **Open project file** (.json) ;
+  - réafficher l'aide ;
+  - tout effacer.
+- **Sauvegarde automatique** : à la réouverture, ton projet, tes patterns et ta ligne du temps sont là.
+
+---
+
+## Méthodes de travail
+
+**Faire un drop hardstyle**
+1. Style *Hardstyle*, puis **New idea** jusqu'à une grille d'accords qui accroche.
+2. Onglet **Kick** : preset *Hardstyle* ou *Raw*, puis monte le drive du kick dans le mixeur.
+3. Onglet **Synth**, piste Lead : preset *Euphoric supersaw* ou *Raw screech*.
+4. **Mixer** : sidechain sur le lead et le pad pour laisser respirer le kick.
+
+**Passer d'une boucle à un morceau**
+1. Quand la boucle te plaît : onglet **Song**, puis **Make a song from this loop**.
+2. Retouche chaque partie : touche le bloc *Break* sur la ligne du temps, puis change ses notes dans le piano roll.
+3. Ajoute des variations avec **Clone** : un *Drop 2* avec une autre mélodie, par exemple, posé à la place du deuxième Drop.
+4. Exporte en mode Song.
+
+**Faire des vocal chops**
+1. Glisse un fichier de voix sur la page.
+2. Coupe le passage utile sur la forme d'onde et active le mode **mélodique**.
+3. Dessine les notes dans le piano roll : la voix est jouée à la bonne hauteur, dans la tonalité.
+
+**Préparer une boucle pour un DJ ou un autre logiciel**
+1. Mode **Pattern**, 4 mesures.
+2. **Export WAV** : le fichier tourne en boucle sans clic, au tempo indiqué dans son nom.
+
+**Sortir des pistes séparées (stems)**
+1. Coupe toutes les pistes sauf une avec le point à gauche de leur nom.
+2. Exporte en WAV, puis recommence pour chaque piste. Tous les fichiers ont la même longueur et se calent ensemble.
+
+---
+
+## Ordinateur, tablette, téléphone
+
+L'interface **s'adapte toute seule** à l'écran.
+
+| Écran | Disposition |
+|---|---|
+| **Grand écran** (1500 px et plus) | Batterie et éditeur **côte à côte**, tout sous les yeux. |
+| **Portable, tablette** | Batterie puis éditeurs, **barre de transport compacte** qui reste en haut. |
+| **Téléphone** | **Mode appli** : barre de navigation en bas (Beat, Notes, Synth, Kick, Song, Mix) ; Play, Pattern/Song, style et New idea toujours accessibles en haut. |
+
+<p align="center">
+<img src="docs/phone-rack.jpg" width="230" alt="Batterie sur téléphone">
+<img src="docs/phone-roll.jpg" width="230" alt="Piano roll sur téléphone">
+<img src="docs/phone-song.jpg" width="230" alt="Ligne du temps sur téléphone">
+</p>
+
+---
 
 ## Application Android
 
-**[Télécharger BeatStudio.apk](BeatStudio.apk)** (Android 5 ou plus récent, environ 155 Ko, compatible Android 15 et 16).
+**[⬇ Télécharger BeatStudio.apk](BeatStudio.apk)** : version 1.3, environ 160 Ko, Android 5 à Android 16.
 
-- L'appli contient toute la page : elle marche **hors ligne**, l'export MP3 compris.
-- Les exports WAV / MP3 et les fichiers projet passent par la fenêtre « Enregistrer sous » d'Android : on choisit le dossier.
-- L'import de samples ouvre le sélecteur de fichiers du téléphone.
-- La musique s'arrête quand on quitte l'appli. L'écran reste allumé pendant qu'elle est ouverte.
-- Installation : ouvrir le fichier sur le téléphone et autoriser l'installation d'applis de cette source. L'appli n'est pas sur le Play Store, Android peut donc afficher un avertissement.
+- **Fonctionne hors ligne**, export MP3 compris : tout est embarqué dans l'appli.
+- Les exports et projets passent par la fenêtre **Enregistrer sous** d'Android : tu choisis le dossier.
+- L'import de samples ouvre le **sélecteur de fichiers** du téléphone.
+- L'écran reste allumé pendant que l'appli est ouverte ; la musique s'arrête quand tu la quittes.
+- Signée, et construite pour Android 15 afin d'être acceptée par Google Play Protect.
 
-Pour reconstruire l'APK sous Ubuntu ou Debian, lancer `android/build.sh` (les outils nécessaires sont listés en tête du script).
+**Installation**
+1. Ouvre `BeatStudio.apk` sur le téléphone.
+2. Autorise l'installation d'applis depuis cette source si Android le demande.
+3. L'appli n'est pas sur le Play Store : un avertissement peut s'afficher, c'est normal.
 
-## Sur tous les écrans
+Pour mettre à jour, installe la nouvelle version par-dessus : tes projets sont gardés.
 
-- **Téléphone :** une barre en bas passe d'une section à l'autre (Beat, Notes, Synth, Kick, Sample, Mix). Play, le style et New idea restent toujours en haut ; les autres réglages défilent sur une ligne juste en dessous.
-- **Tablette :** grille et éditeurs l'un sous l'autre, barre de transport compacte qui reste en haut.
-- **Grand écran (1500 px et plus) :** grille de batterie et éditeur côte à côte.
+---
 
-## Raccourcis clavier
+## Raccourcis et gestes
+
+**Clavier**
 
 | Touche | Action |
 |---|---|
 | `Espace` | Lecture / stop |
 | `Ctrl` + `Z` | Annuler |
-| `A W S E D F T G Y H U J K` (par position, AZERTY ou QWERTY) | Jouer la piste sélectionnée |
-| `Z` / `X` (par position) | Octave du clavier − / + |
+| `A W S E D F T G Y H U J K` | Jouer la piste sélectionnée comme un piano (par position, en AZERTY comme en QWERTY) |
+| `Z` / `X` (par position) | Octave − / + |
 
-Bouton **Rec** pendant la lecture : ce qui est joué au clavier s'enregistre dans la boucle.
+**Souris**
 
-## Utilisation
+| Geste | Action |
+|---|---|
+| Clic dans le piano roll | Ajouter une note (ou un accord) |
+| Glisser une note | La déplacer ; glisser son bord droit pour l'allonger |
+| Clic droit | Effacer une note, ou un bloc de la ligne du temps |
+| Double-clic sur un curseur | Remettre à zéro |
 
-- **En ligne :** ouvrir le lien en haut de cette page.
-- **En local :** télécharger le dépôt et ouvrir `index.html` dans Firefox ou un navigateur basé sur Chromium. Une connexion internet n'est utile que pour les polices et pour l'export MP3.
-- **Réglage Buffer :** « Large, stable » par défaut, pour éviter les craquements. « Small, low latency » sert à jouer en direct au clavier.
+**Écran tactile**
 
-## Limites connues
+| Geste | Piano roll | Ligne du temps |
+|---|---|---|
+| **Glisser** | Fait défiler la grille | Fait défiler le morceau |
+| **Toucher** | Ajoute ou efface une note | Pose un pattern, sélectionne ou retire un bloc |
+| **Appui long puis glisser** | Déplace ou allonge une note | Déplace un bloc |
 
-- Pas d'enregistrement au micro. Pour le chant, enregistre-le dans ton logiciel habituel et importe le fichier comme sample.
-- Les samples ne suivent pas le projet d'un appareil à l'autre : il faut les réimporter.
-- Le MP3 ajoute toujours un court silence au début et à la fin. Pour une boucle parfaite, utilise le WAV.
-
-## Publier avec GitHub Pages
-
-1. Dans le dépôt, ouvrir **Settings → Pages**.
-2. Dans **Source**, choisir **Deploy from a branch**, puis la branche `main` et le dossier `/ (root)`.
-3. Enregistrer. Le site est en ligne après une minute environ, à l'adresse `https://asblpixels.github.io/BEATSTUDIO/`.
-
-## Licence
-
-L'appli Android embarque lamejs (`android/lame.min.js`), sous licence LGPL, sans modification.
-
-Beat Studio est placé dans le domaine public sous [CC0 1.0](LICENSE) : tu peux l'utiliser, le modifier et le partager librement. La bibliothèque lamejs, chargée à part pour l'export MP3, garde sa propre licence (LGPL).
-
-## Technique
-
-- Un seul fichier `index.html` : HTML, CSS et JavaScript, sans framework ni étape de compilation.
-- Son : Web Audio API (oscillateurs, filtres, waveshaper, convolution, compresseurs), rendu hors ligne pour l'export.
-- Encodage MP3 : [lamejs](https://github.com/zhuker/lamejs) 1.2.1 (LGPL), chargé à la demande depuis cdnjs.
-- Polices : Chakra Petch et Red Hat Text (Google Fonts).
+Une petite vibration confirme l'appui long.
 
 ---
 
-<p align="center">Un projet de l'<b>ASBL Pixel's</b>, Boussu (Belgique).</p>
+## Fiche technique
+
+| | |
+|---|---|
+| Moteur audio | Web Audio API, séquenceur à anticipation, synthèse en temps réel |
+| Batterie | 8 sons synthétisés, 4 kits, 16 pas par mesure, 3 niveaux de vélocité |
+| Synthés | jusqu'à 8, polyphoniques, 2 oscillateurs + sub, unisson 7 voix, filtre 24 dB, ADSR, LFO, enveloppe de pitch |
+| Presets | 14 styles, 19 synthés, 11 kicks, 8 rythmes, 4 kits |
+| Morceau | patterns multiples, ligne du temps à 6 pistes |
+| Boucles | 1, 2 ou 4 mesures |
+| Effets | distorsion 4 types, EQ 2 bandes, filtre DJ, réverb à convolution, delay ping-pong, sidechain |
+| Master | compresseur, limiteur, écrêtage doux |
+| Export | WAV 24 bits / 44,1 kHz, MP3 320 kbps |
+| Import | WAV, MP3, OGG, FLAC, M4A |
+| Navigateurs | Firefox et navigateurs basés sur Chromium (Chrome, Edge, Brave, Opera) |
+| Android | 5.0 et plus, appli hors ligne |
+| Poids | une page d'environ 100 Ko, une appli d'environ 160 Ko |
+
+---
+
+## Questions fréquentes
+
+**C'est vraiment gratuit ?**
+Oui. Pas d'abonnement, pas de pub, pas de version « pro » cachée. Le code est dans le domaine public.
+
+**Ça marche sans internet ?**
+L'appli Android, entièrement. La version navigateur fonctionne aussi une fois chargée ; internet ne sert qu'aux polices et à l'export MP3.
+
+**Où sont sauvegardés mes projets ?**
+Dans le navigateur (ou l'appli) de ton appareil, automatiquement. Pour les emporter ailleurs : **More → Save project file**.
+
+**Le son craque, que faire ?**
+Dans **More**, laisse le buffer sur « Large, stable ». Ferme les onglets lourds. Sur un vieux PC, utilise moins de synthés.
+
+**Je peux utiliser mes morceaux commercialement ?**
+Oui. Ce que tu crées avec Beat Studio t'appartient, et l'outil lui-même est sous CC0.
+
+**Je peux continuer mon morceau dans un autre logiciel (FL Studio, Ableton, Cubase…) ?**
+Oui : exporte en WAV, le morceau entier ou des pistes séparées (voir [Méthodes de travail](#méthodes-de-travail)), puis importe les fichiers. Le tempo est écrit dans le nom du fichier.
+
+**Ça tourne sur un vieil ordinateur ?**
+Beat Studio est léger : une page d'environ 100 Ko, sans framework. Un PC de bureau modeste sous Linux ou Windows suffit.
+
+---
+
+## Limites connues
+
+- Pas d'enregistrement au micro. Pour le chant, enregistre-le dans un autre logiciel et importe le fichier comme sample.
+- Les samples ne sont pas inclus dans le fichier projet : sur un autre appareil, il faut les réimporter.
+- Le MP3 ajoute toujours un court silence au début et à la fin ; pour une boucle parfaite, prends le WAV.
+- L'export d'un long morceau prend du temps sur un appareil modeste : un pourcentage indique l'avancement.
+
+---
+
+## Pour les développeurs
+
+- **Un seul fichier** `index.html` : HTML, CSS et JavaScript, sans framework ni compilation. Ouvre-le, modifie-le, recharge.
+- **Son** : Web Audio API (oscillateurs, filtres biquad, waveshaper, convolution, compresseurs), rendu hors ligne avec `OfflineAudioContext` pour l'export.
+- **MP3** : [lamejs](https://github.com/zhuker/lamejs) 1.2.1 (LGPL), chargé à la demande depuis cdnjs, et embarqué dans l'appli Android.
+- **Polices** : Chakra Petch et Red Hat Text (Google Fonts).
+- **Android** : une `Activity` et une `WebView`, sans Gradle. Sous Ubuntu ou Debian, lance `android/build.sh` (les paquets nécessaires sont listés en tête du script).
+
+**Lancer en local** : télécharge le dépôt et ouvre `index.html` dans Firefox ou un navigateur basé sur Chromium.
+
+**Publier ta copie avec GitHub Pages**
+1. Dans le dépôt, ouvre **Settings → Pages**.
+2. Dans **Source**, choisis **Deploy from a branch**, la branche `main` et le dossier `/ (root)`.
+3. Enregistre : le site est en ligne après une minute environ.
+
+---
+
+## Licence
+
+Beat Studio est placé dans le **domaine public** sous [CC0 1.0](LICENSE) : utilise-le, modifie-le et partage-le librement, y compris dans un cadre commercial.
+
+La bibliothèque lamejs, utilisée pour l'export MP3 et embarquée sans modification dans l'appli Android (`android/lame.min.js`), garde sa propre licence (LGPL).
+
+---
+
+<p align="center"><b>Beat Studio</b> est développé par l'<b>ASBL Pixel's</b>, Boussu (Belgique).<br>
+Réparation informatique, formation numérique, création musicale et ateliers MAO.</p>
