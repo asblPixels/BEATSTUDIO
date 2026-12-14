@@ -106,6 +106,54 @@ input[type=checkbox]{accent-color:var(--acc);width:20px;height:20px;margin:0;cur
 .mxb{min-height:36px;padding:0 10px;font-size:13px;align-self:center}
 .mxb[aria-expanded=true]{background:var(--acc);color:#1a0d05}
 .mxm{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,110px) repeat(4,minmax(0,1fr));gap:4px 14px}
+/* ---------- responsive layout ---------- */
+button,select,input,canvas,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.ctl1,.ctl2{display:contents}
+.ctl{position:sticky;top:0;z-index:25;background:linear-gradient(#2a2d34,#272a30);margin:0 calc(-1*clamp(14px,2.4vw,28px)) 16px;padding:12px clamp(14px,2.4vw,28px) 14px}
+.bnav{display:none}
+.work{display:block}
+@media(min-width:1500px){
+ main{max-width:1880px}
+ .work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+ .panv .tabs{margin-top:0}
+ .roll{height:min(560px,58vh)}
+}
+@media(max-width:1100px){
+ .ctl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding-top:8px;padding-bottom:10px;box-shadow:0 6px 12px -8px #000c}
+ .ctl1{display:flex;gap:8px;align-items:center;min-width:0}
+ .ctl1 label{flex:1;min-width:0}.ctl1 .lb{display:none}.ctl1 select{width:100%}
+ #play{min-width:72px}
+ #idea{padding:0 10px;white-space:nowrap}
+ .ctl2{display:flex;gap:10px 14px;align-items:center;grid-column:1/-1;grid-row:2;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;white-space:nowrap}
+ .ctl2::-webkit-scrollbar{display:none}
+ .ctl2>*{flex:none}.ctl2 input[type=range]{width:110px}
+ .more{margin:0;grid-column:2;grid-row:1}
+ .ctl1 label{max-width:320px}
+}
+@media(max-width:760px){
+ .ctl{margin:0 -12px 12px;padding:8px 12px 10px}
+ .ctl1 label{max-width:none}
+ body{background:var(--case)}
+ main{padding:0}
+ .box{border-radius:0;box-shadow:none;padding:12px 12px calc(84px + env(safe-area-inset-bottom));min-height:100dvh}
+ header{flex-wrap:nowrap;align-items:center;margin-bottom:8px;gap:10px;padding-top:env(safe-area-inset-top)}
+ h1{font-size:24px}h1 small{display:none}
+ .lcd{font-size:18px;padding:7px 10px}.lcd span{font-size:11px;margin:0 6px 0 3px}
+ .hint{font-size:13px;gap:2px 10px}
+ .head{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.head::-webkit-scrollbar{display:none}
+ .head>div{flex-wrap:nowrap;flex:none}.head *{flex-shrink:0}.head select{width:auto}.head h2{flex:none;font-size:17px}.head label,.head button{flex:none;white-space:nowrap}
+ .tabs{display:none}
+ body[data-view=rack] .panv,body[data-view=panel] .rackv{display:none}
+ .panel{padding:10px;border-radius:12px}
+ .roll{height:max(240px,calc(100dvh - 420px))}
+ .knobs{grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 14px}
+ footer,.note{display:none}
+ .bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:#1d1f24f2;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid #ffffff14;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+ .bnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;box-shadow:none;min-height:54px;padding:4px 0;font:600 12px "Red Hat Text",sans-serif;color:var(--dim);border-radius:12px}
+ .bnav svg{width:24px;height:24px;fill:currentColor;stroke:currentColor}
+ .bnav button[aria-current=true]{color:var(--acc);background:#ff6a1a1a}
+ .bnav button:active{transform:none}
+}
 [hidden]{display:none!important}
 @media(max-width:700px){.row{grid-template-columns:minmax(0,1fr);gap:2px}.steps{gap:3px}.step{min-height:30px;aspect-ratio:auto}.lcd{font-size:22px}.mxr,.mxm{grid-template-columns:repeat(2,minmax(0,1fr))}.mxr>span:first-child{grid-column:1/-1}.mxm>span:first-child{display:none}}
 </style>
@@ -119,10 +167,13 @@ input[type=checkbox]{accent-color:var(--acc);width:20px;height:20px;margin:0;cur
   </header>
   <div class="hint" id="hint" hidden><b>Start here</b><span>1. Pick a style</span><span>2. Press Play or <kbd>Space</kbd></span><span>3. Click pads, draw notes, change sounds</span><span>4. Export your loop</span><button type="button" id="hintx">Got it</button></div>
   <div class="ctl">
+    <div class="ctl1">
     <button id="play" type="button" title="Play / stop (Space)">Play</button>
-    <button id="rec" type="button" aria-pressed="false" title="Record what you play on the computer keyboard into the piano roll">Rec</button>
-    <label for="style">Style <select id="style" title="A complete loop in one click: tempo, drums, kick, sounds and notes"></select></label>
+    <label for="style"><span class="lb">Style</span> <select id="style" title="A complete loop in one click: tempo, drums, kick, sounds and notes"></select></label>
     <button id="idea" type="button" title="New drums, chords and melodies in the same style, key and sounds">New idea</button>
+    </div>
+    <div class="ctl2">
+    <button id="rec" type="button" aria-pressed="false" title="Record what you play on the computer keyboard into the piano roll">Rec</button>
     <label for="bpm">Tempo <input id="bpm" type="range" min="60" max="220"></label>
     <button id="tap" type="button" title="Tap in rhythm to set the tempo">Tap</button>
     <label for="swing">Swing <input id="swing" type="range" min="0" max="60"></label>
@@ -130,6 +181,7 @@ input[type=checkbox]{accent-color:var(--acc);width:20px;height:20px;margin:0;cur
     <label for="vol">Master <input id="vol" type="range" min="0" max="100"></label>
     <button id="undo" type="button" title="Undo (Ctrl Z)">Undo</button>
     <button id="exp" type="button" hidden>Export WAV</button><button id="exm" type="button" hidden>Export MP3</button><span id="expst" class="st" aria-live="polite"></span>
+    </div>
     <details class="more" id="more"><summary>More</summary><div class="menu">
       <label for="met">Metronome <input type="checkbox" id="met"></label>
       <label for="buf">Audio buffer <select id="buf"><option value="large">Large, stable</option><option value="small">Small, low latency</option></select></label>
@@ -140,10 +192,14 @@ input[type=checkbox]{accent-color:var(--acc);width:20px;height:20px;margin:0;cur
     </div></details>
   </div>
 
+  <div class="work">
+  <section class="rackv" aria-label="Channel rack">
   <div class="head"><h2>Channel rack</h2><div><select id="preset" aria-label="Drum pattern"></select><label for="kit">Kit <select id="kit" title="Sound of the snare, clap, hats and tom"></select></label><button id="dupb" type="button" title="Copy the bar you see to every other bar">Copy bar to all</button><span class="bars" id="bars"></span></div></div>
   <div class="grid" id="grid"></div>
   <div class="adds"><button id="sadd" type="button">Add synth</button><button id="madd" type="button">Add sample</button><input type="file" id="mfile" accept="audio/*,.wav,.mp3,.ogg,.flac,.m4a,.aif,.aiff" multiple hidden aria-label="Import audio samples"><span class="st" id="smst" aria-live="polite">Or drop WAV / MP3 files anywhere here.</span></div>
 
+  </section>
+  <section class="panv" aria-label="Editors">
   <div class="tabs" role="tablist" id="tabs">
     <button type="button" role="tab" data-t="roll">Piano roll</button>
     <button type="button" role="tab" data-t="synth">Synth</button>
@@ -198,9 +254,20 @@ input[type=checkbox]{accent-color:var(--acc);width:20px;height:20px;margin:0;cur
     <p class="note">Filter: left is a low-pass (darker), right is a high-pass (thinner), the middle is off, like a DJ mixer. Low and High (under More) are shelf EQs at 200 Hz and 4 kHz. Distortion types. Soft: warm tanh saturation. Hard: clipping. Fold: wavefolder, metallic. Crush: bit reduction, lo-fi. Reverb and delay are shared sends; delay is a dotted eighth. Sidechain ducks the channel on every kick for the modern pumping effect.</p>
   </section>
 
+  </section>
+  </div>
+
   <footer><kbd>Space</kbd> play / stop, <kbd>Ctrl Z</kbd> undo. New idea keeps your sounds and rewrites the notes. In the mixer, double-click a slider to reset it. Click a step once for a normal hit, twice for an accent, three times for a ghost note, four to clear. The dot before a channel mutes it; a drum name plays it; a synth name opens it in the piano roll; a sample name opens its editor. Your project is remembered in this browser.</footer>
 </div>
 </main>
+<nav class="bnav" id="bnav" aria-label="Sections">
+  <button type="button" data-v="rack"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Beat</button>
+  <button type="button" data-v="roll"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="3" rx="1"/><rect x="9" y="10.5" width="10" height="3" rx="1"/><rect x="5" y="17" width="7" height="3" rx="1"/></svg>Notes</button>
+  <button type="button" data-v="synth"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c2.5-7 4.5-7 7 0s4.5 7 7 0 4.5-7 6-3" fill="none" stroke-width="2.2" stroke-linecap="round"/></svg>Synth</button>
+  <button type="button" data-v="kick"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke-width="2.2"/><circle cx="12" cy="12" r="3"/></svg>Kick</button>
+  <button type="button" data-v="sample" id="bsm" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="2.4" height="6" rx="1"/><rect x="7.5" y="5" width="2.4" height="14" rx="1"/><rect x="12" y="8" width="2.4" height="8" rx="1"/><rect x="16.5" y="3" width="2.4" height="18" rx="1"/></svg>Sample</button>
+  <button type="button" data-v="mix"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="3" width="2" height="18" rx="1"/><rect x="11" y="3" width="2" height="18" rx="1"/><rect x="17.5" y="3" width="2" height="18" rx="1"/><rect x="2.5" y="13" width="6" height="4" rx="1.5"/><rect x="9" y="6" width="6" height="4" rx="1.5"/><rect x="15.5" y="11" width="6" height="4" rx="1.5"/></svg>Mix</button>
+</nav>
 <script>
 {
 /* ---------- data ---------- */
@@ -293,7 +360,7 @@ const DV=[0,0.8,1,0.45],VN=['off','normal','accent','ghost'];
 const N=a=>a.map(([s,l,n,v])=>({s,l,n,v:v??0.9}));
 const chord=(s,l,ns)=>ns.map(n=>[s,l,n]);
 
-function base(){return{smp:[],ssel:null,bpm:120,sw:0,vol:80,len:16,page:0,mute:{},p:{},kick:{...KD},ch:{},syn:[],sel:null,nl:2,cho:'0',ko:60,tab:'roll',key:9,scale:'minor',gen:'melody',style:null,kit:'Classic',prog:null,met:false,snap:true}}
+function base(){return{smp:[],ssel:null,bpm:120,sw:0,vol:80,len:16,page:0,mute:{},p:{},kick:{...KD},ch:{},syn:[],sel:null,nl:2,cho:'0',ko:60,tab:'roll',key:9,scale:'minor',gen:'melody',style:null,kit:'Classic',prog:null,met:false,snap:true,view:'rack'}}
 function mkSyn(id,n,pre,notes=[]){return{id,n,pre,gen:PGEN[pre],P:{...PDEF,...SP[pre][0]},notes:N(notes)}}
 const CH0={vol:80,d:0,t:'soft',rv:0,dl:0,sc:0,pan:0,fl:0,lo:0,hi:0};
 function chDef(pre){const f=SP[pre]?SP[pre][1]:{};return{...CH0,...f}}
@@ -472,6 +539,8 @@ function render(){
  $('style').value=S.style||'';$('kit').value=S.kit;$('met').checked=!!S.met;$('snp').checked=S.snap!==false;$('dupb').hidden=S.len<=16;
  $('bpm').value=S.bpm;$('buf').value=S.buf||'large';$('swing').value=S.sw;$('vol').value=S.vol;$('len').value=S.len;
  lcd();
+ document.body.dataset.view=S.view==='panel'?'panel':'rack';$('bsm').hidden=!S.smp.length;
+ for(const b of $('bnav').querySelectorAll('button'))b.setAttribute('aria-current',S.view==='panel'?b.dataset.v===S.tab:b.dataset.v==='rack');
  for(const b of $('tabs').querySelectorAll('button')){const on=b.dataset.t===S.tab;b.setAttribute('aria-selected',on);$('t_'+b.dataset.t).hidden=!on}
  // kick
  for(const p of KP){$('k_'+p.k).value=S.kick[p.k];$('o_'+p.k).textContent=S.kick[p.k]+p.u}
@@ -746,14 +815,15 @@ $('keys').addEventListener('pointerdown',e=>{const y=tgt();if(!y)return;const r=
 /* ---------- events ---------- */
 $('grid').addEventListener('click',e=>{
  const b=e.target.closest('[data-m],[data-a],[data-sel],[data-smp],.step');if(!b)return;
- if(b.dataset.smp){S.ssel=b.dataset.smp;S.tab='sample';render();audition(b.dataset.smp);return}
+ if(b.dataset.smp){S.ssel=b.dataset.smp;S.tab='sample';S.view='panel';render();audition(b.dataset.smp);return}
  if(b.dataset.m){S.mute[b.dataset.m]=!S.mute[b.dataset.m];render();return}
  if(b.dataset.a){audition(b.dataset.a);return}
- if(b.dataset.sel){S.sel=b.dataset.sel;S.tab='roll';render();return}
+ if(b.dataset.sel){S.sel=b.dataset.sel;S.tab='roll';S.view='panel';render();return}
  snap();const a=stepsOf(b.dataset.v),i=+b.dataset.i;a[i]=(a[i]+1)%4;render();
  if(a[i]&&!S.mute[b.dataset.v])audition(b.dataset.v,DV[a[i]]);
 });
 $('bars').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.page=+b.dataset.p;render()}});
+$('bnav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v==='rack')S.view='rack';else{S.view='panel';S.tab=b.dataset.v}render();scrollTo(0,0)});
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.tab=b.dataset.t;render()}});
 $('bpm').oninput=e=>{S.bpm=+e.target.value;render()};
 $('swing').oninput=e=>{S.sw=+e.target.value;render()};
@@ -818,7 +888,7 @@ $('spre').onchange=e=>{const p=SP[e.target.value],y=syn();if(p&&y){snap();y.P={.
 $('stest').onclick=()=>{const y=syn();if(y)[60,64,67].forEach(m=>note(y.id,m,0.5))};
 $('sname').oninput=e=>{const y=syn();if(y){y.n=e.target.value||'Synth';render()}};
 $('sadd').onclick=()=>{if(S.syn.length>=8)return;snap();let i=1;while(S.syn.find(y=>y.id==='s'+i))i++;
- const y=mkSyn('s'+i,'Synth '+i,'Trance pluck');S.syn.push(y);S.ch[y.id]=chDef('Trance pluck');S.sel=y.id;S.tab='synth';render()};
+ const y=mkSyn('s'+i,'Synth '+i,'Trance pluck');S.syn.push(y);S.ch[y.id]=chDef('Trance pluck');S.sel=y.id;S.tab='synth';S.view='panel';render()};
 $('sdel').onclick=()=>{const y=syn();if(!y)return;snap();S.syn=S.syn.filter(z=>z!==y);S.sel=S.syn[0]?.id||null;render()};
 $('psel').onchange=e=>{S.sel=e.target.value;render()};
 $('nlen').onchange=e=>{S.nl=+e.target.value;render()};
@@ -985,7 +1055,7 @@ async function importFiles(files){
   const ok=await idbDo('readwrite',s=>s.put({name:f.name,data:ab},id));
   if(!added)snap();SB[id]=buf;delete MISS[id];
   const y=mkSmp(id,f.name.replace(/\.[^.]+$/,'').slice(0,16)||'Sample',buf.duration>1.2);
-  S.smp.push(y);S.ch[id]=chDef();S.ssel=id;S.tab='sample';added++;
+  S.smp.push(y);S.ch[id]=chDef();S.ssel=id;S.tab='sample';S.view='panel';added++;
   st.textContent=ok===null&&!(await idb)?'Loaded (not kept after closing: storage unavailable)':'Loaded '+f.name;
  }
  if(added)render();

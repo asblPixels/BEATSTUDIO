@@ -79,6 +79,12 @@ Beat Studio sert à composer des **boucles** de 1, 2 ou 4 mesures, du hardstyle 
 
 Pour reconstruire l'APK sous Ubuntu ou Debian, lancer `android/build.sh` (les outils nécessaires sont listés en tête du script).
 
+## Sur tous les écrans
+
+- **Téléphone :** une barre en bas passe d'une section à l'autre (Beat, Notes, Synth, Kick, Sample, Mix). Play, le style et New idea restent toujours en haut ; les autres réglages défilent sur une ligne juste en dessous.
+- **Tablette :** grille et éditeurs l'un sous l'autre, barre de transport compacte qui reste en haut.
+- **Grand écran (1500 px et plus) :** grille de batterie et éditeur côte à côte.
+
 ## Raccourcis clavier
 
 | Touche | Action |
