@@ -899,7 +899,11 @@ let DL=null;
 /* inside claude.ai the platform saves files; anywhere else (GitHub Pages, a local copy) the browser downloads them directly */
 const DIRECT=!window.claude?.use;
 const directDL={save:async({filename,data})=>{const a=document.createElement('a'),u=URL.createObjectURL(data instanceof Blob?data:new Blob([data]));a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return{status:'saved'}}};
-if(DIRECT){DL=directDL;$('exp').hidden=$('exm').hidden=$('psave').hidden=false}
+/* inside the Android app, files go through a native "Save as" dialog */
+const androidDL={save:({filename,data})=>new Promise(async(res,rej)=>{const b=data instanceof Blob?data:new Blob([data]),u=new Uint8Array(await b.arrayBuffer());let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));
+ window.__bsDone=ok=>ok?res({status:'saved'}):rej({code:'declined'});window.BeatAndroid.save(filename,btoa(s))})};
+if(window.BeatAndroid){DL=androidDL;$('exp').hidden=$('exm').hidden=$('psave').hidden=false}
+else if(DIRECT){DL=directDL;$('exp').hidden=$('exm').hidden=$('psave').hidden=false}
 else Promise.resolve(window.claude.use('downloads')).then(d=>{DL=d||null;$('exp').hidden=$('exm').hidden=$('psave').hidden=!DL}).catch(()=>{});
 function encWav(b,off,n,sr){
  const L=b.getChannelData(0),R=b.getChannelData(1),da=n*6,u=new Uint8Array(44+da),v=new DataView(u.buffer);
@@ -922,7 +926,7 @@ function zip(name,d){
  ev.setUint32(0,0x06054b50,true);ev.setUint16(8,1,true);ev.setUint16(10,1,true);ev.setUint32(12,ch.length,true);ev.setUint32(16,lh.length+sz,true);
  return new Blob([lh,d,ch,e]);
 }
-function loadLame(){return window.lamejs?Promise.resolve():new Promise((res,rej)=>{const e=document.createElement('script');e.src='https://cdnjs.cloudflare.com/ajax/libs/lamejs/1.2.1/lame.min.js';e.onload=res;e.onerror=rej;document.head.appendChild(e)})}
+function loadLame(){return window.lamejs?Promise.resolve():new Promise((res,rej)=>{const e=document.createElement('script');e.src=window.BeatAndroid?'lame.min.js':'https://cdnjs.cloudflare.com/ajax/libs/lamejs/1.2.1/lame.min.js';e.onload=res;e.onerror=rej;document.head.appendChild(e)})}
 async function encMp3(b,off,n,sr){
  await loadLame();
  const enc=new lamejs.Mp3Encoder(2,sr,320),L=b.getChannelData(0),R=b.getChannelData(1),out=[],B=1152,l=new Int16Array(B),r=new Int16Array(B);
@@ -1079,7 +1083,8 @@ $('vel').addEventListener('pointermove',e=>{if(vdrag)vpaint(e)});
 $('vel').addEventListener('pointerup',()=>{if(vdrag){vdrag=false;render()}});
 $('roll').addEventListener('scroll',()=>{$('vw').scrollLeft=$('roll').scrollLeft});
 $('hum').onclick=()=>{const y=tgt();if(!y)return;snap();for(const n of y.notes)n.v=Math.round(Math.max(0.3,Math.min(1,(n.v??0.9)+(Math.random()-0.5)*0.3))*100)/100;render()};
-$('exp').onclick=()=>exportLoop('wav');$('exm').onclick=()=>exportLoop('mp3');
+$('exp').onclick=()=>exportLoop('wav');
+document.addEventListener('bs-pause',()=>{if(playing)toggle()});$('exm').onclick=()=>exportLoop('mp3');
 document.addEventListener('keydown',e=>{
  const tg=e.target.tagName;
  if((e.ctrlKey||e.metaKey)&&e.code==='KeyZ'&&tg!=='INPUT'){e.preventDefault();undo();return}

@@ -67,6 +67,18 @@ Beat Studio sert à composer des **boucles** de 1, 2 ou 4 mesures, du hardstyle 
 - Passer de 1 à 2 ou 4 mesures recopie la boucle au lieu de laisser du vide.
 - Menu **More** : métronome, taille du buffer audio, enregistrer et ouvrir un fichier projet (.json, sans les samples), réafficher l'aide, tout effacer.
 
+## Application Android
+
+**[Télécharger BeatStudio.apk](BeatStudio.apk)** (Android 5 ou plus récent, environ 150 Ko).
+
+- L'appli contient toute la page : elle marche **hors ligne**, l'export MP3 compris.
+- Les exports WAV / MP3 et les fichiers projet passent par la fenêtre « Enregistrer sous » d'Android : on choisit le dossier.
+- L'import de samples ouvre le sélecteur de fichiers du téléphone.
+- La musique s'arrête quand on quitte l'appli. L'écran reste allumé pendant qu'elle est ouverte.
+- Installation : ouvrir le fichier sur le téléphone et autoriser l'installation d'applis de cette source. L'appli n'est pas sur le Play Store, Android peut donc afficher un avertissement.
+
+Pour reconstruire l'APK sous Ubuntu ou Debian, lancer `android/build.sh` (les outils nécessaires sont listés en tête du script).
+
 ## Raccourcis clavier
 
 | Touche | Action |
@@ -97,6 +109,8 @@ Bouton **Rec** pendant la lecture : ce qui est joué au clavier s'enregistre dan
 3. Enregistrer. Le site est en ligne après une minute environ, à l'adresse `https://asblpixels.github.io/BEATSTUDIO/`.
 
 ## Licence
+
+L'appli Android embarque lamejs (`android/lame.min.js`), sous licence LGPL, sans modification.
 
 Beat Studio est placé dans le domaine public sous [CC0 1.0](LICENSE) : tu peux l'utiliser, le modifier et le partager librement. La bibliothèque lamejs, chargée à part pour l'export MP3, garde sa propre licence (LGPL).
 
