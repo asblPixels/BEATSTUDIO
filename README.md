@@ -51,6 +51,7 @@ Les logiciels de musique assistée par ordinateur sont puissants, mais il faut l
 | 🎚️ **Un son actuel** | Supersaws à 7 voix, filtres 24 dB, LFO calé sur le tempo, distorsion, réverb, delay ping-pong, bus master compressé et limité. |
 | 💎 **Outils premium** | Mastering en un clic avec analyseur de spectre, effets de transition (riser, downlifter, impact, cymbale inversée) et automations par pattern (filtre qui s'ouvre, montée passe-haut, fondus). |
 | 🎼 **Impossible de jouer faux** | *Snap to key*, accords dans la tonalité en un clic, générateurs de mélodie et de basse qui suivent la grille d'accords. |
+| 👁️ **Agréable à l'œil** | Interface sombre et neutre : la couleur chaude est réservée à ce qui joue (pas, notes, lecture), les réglages restent discrets. Moins de fatigue pendant les longues sessions. |
 | 📱 **Partout** | Navigateur sur PC, Mac, Linux ou Chromebook, tablette, téléphone, et une appli Android qui marche hors ligne. |
 | 💾 **Prêt à partager** | Export WAV 24 bits pour travailler, MP3 320 kbps pour les réseaux et le téléphone. |
 | 🔒 **Rien ne quitte ton appareil** | Ni compte, ni serveur, ni pub, ni pistage. Ton projet reste dans ton navigateur. |

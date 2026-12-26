@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#16171a;--case:#24262b;--case2:#2e3138;--ink:#eceae4;--dim:#9a9ca3;--acc:#ff6a1a;--pad:#3a3d45;--pad2:#4a4e58}
+:root{color-scheme:dark;--bg:#16171a;--case:#24262b;--case2:#2e3138;--ink:#eceae4;--dim:#9a9ca3;--acc:#e5955c;--pad:#3a3d45;--pad2:#4a4e58}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:radial-gradient(120% 80% at 50% 0,#2a2c33,var(--bg) 70%) fixed var(--bg);color:var(--ink);font:16px/1.5 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
 main{max-width:1240px;margin:0 auto;padding:clamp(16px,3vw,40px) max(16px,3vw)}
@@ -20,15 +20,15 @@ header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between
 h1{font:700 clamp(32px,5vw,48px)/1.05 "Chakra Petch",sans-serif;margin:0;letter-spacing:-.01em}
 h1 small{display:block;font:500 14px/1.4 "Red Hat Text",sans-serif;color:var(--dim);letter-spacing:0;margin-top:6px}
 h2{font:700 20px/1.2 "Chakra Petch",sans-serif;margin:0}
-.lcd{font:700 28px/1 "Chakra Petch",monospace;background:#1a120c;color:var(--acc);padding:10px 16px;border-radius:8px;box-shadow:0 2px 6px #000a inset;text-shadow:0 0 10px #ff6a1a88;text-align:right;white-space:nowrap}
-.lcd span{font-size:14px;color:#c8662f;margin:0 10px 0 6px}
+.lcd{font:700 28px/1 "Chakra Petch",monospace;background:#131417;color:var(--acc);padding:10px 16px;border-radius:8px;box-shadow:0 2px 6px #000a inset;text-shadow:0 0 10px #e5955c88;text-align:right;white-space:nowrap}
+.lcd span{font-size:14px;color:#8e8f96;margin:0 10px 0 6px}
 .ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:12px 0 16px;border-bottom:1px solid #0007;box-shadow:0 1px 0 #ffffff10;margin-bottom:16px}
 button,select,input[type=text]{font:600 15px "Red Hat Text",sans-serif;color:var(--ink);background:var(--case2);border:0;border-radius:10px;min-height:44px;padding:0 14px;cursor:pointer;box-shadow:0 1px 0 #ffffff1c inset,0 3px 0 #0008}
 input[type=text]{font-size:16px;cursor:text;box-shadow:0 2px 4px #0008 inset;width:10em}
 button:active{transform:translateY(2px);box-shadow:0 1px 0 #0008}
-button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #ffd2b0;outline-offset:2px}
-#play{background:var(--acc);color:#1a0d05;min-width:96px}
-#play.on{background:#ffb08a}
+button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #f1cfb2;outline-offset:2px}
+#play{background:var(--acc);color:#1c1610;min-width:96px}
+#play.on{background:#ecb98f}
 #rec.on{background:#e8452c;color:#fff}
 select{font-size:16px;padding:0 10px}
 label{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--dim)}
@@ -37,8 +37,8 @@ output{font:600 13px "Chakra Petch",monospace;color:var(--acc);text-align:right}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 12px;margin-bottom:10px}
 .head div{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .bars button{min-width:44px;padding:0 10px}
-.bars button.on{background:var(--acc);color:#1a0d05}
-.bars button.pl{box-shadow:inset 0 -3px 0 #ffd2b0,0 3px 0 #0008}
+.bars button.on{background:var(--acc);color:#1c1610}
+.bars button.pl{box-shadow:inset 0 -3px 0 #f1cfb2,0 3px 0 #0008}
 .grid{display:grid;gap:6px}
 .row{display:grid;grid-template-columns:minmax(0,140px) minmax(0,1fr);gap:10px;align-items:center}
 .nm{display:flex;align-items:center}
@@ -47,24 +47,24 @@ output{font:600 13px "Chakra Petch",monospace;color:var(--acc);text-align:right}
 .led.off::before{background:#55585f;box-shadow:none}
 .name{display:flex;align-items:center;gap:6px;font:600 14px "Red Hat Text",sans-serif;background:none;box-shadow:none;padding:0 4px;min-height:40px;text-align:left;flex:1;overflow:hidden;white-space:nowrap}
 .row.sel .name{color:var(--acc)}
-.name em{font:700 10px "Chakra Petch",sans-serif;color:#1a0d05;background:var(--acc);border-radius:4px;padding:1px 4px;font-style:normal}
+.name em{font:700 10px "Chakra Petch",sans-serif;color:#1c1610;background:var(--acc);border-radius:4px;padding:1px 4px;font-style:normal}
 .steps{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:5px}
 .step{aspect-ratio:1/1.1;min-height:28px;padding:0;border-radius:6px;background:var(--pad);box-shadow:0 1px 0 #ffffff14 inset,0 2px 0 #0008}
 .step:nth-child(4n+1){background:var(--pad2)}
-.step.on{background:var(--acc);box-shadow:0 0 12px #ff6a1a99,0 1px 0 #fff6 inset}
+.step.on{background:var(--acc);box-shadow:0 0 12px #e5955c99,0 1px 0 #fff6 inset}
 .step.now{outline:2px solid #fff;outline-offset:-2px}
-.step.on.now{background:#ffd2b0}
-.mini{display:block;width:100%;height:38px;background:#1a120c;border-radius:6px;cursor:pointer;box-shadow:0 2px 6px #000a inset}
+.step.on.now{background:#f1cfb2}
+.mini{display:block;width:100%;height:38px;background:#131417;border-radius:6px;cursor:pointer;box-shadow:0 2px 6px #000a inset}
 .row.sel .mini{box-shadow:0 0 0 2px var(--acc)}
 .add{margin-top:8px}
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 10px}
-.tabs button[aria-selected=true]{background:var(--acc);color:#1a0d05}
+.tabs button[aria-selected=true]{background:var(--acc);color:#1c1610}
 .panel{background:#1d1f24;border-radius:14px;padding:16px;box-shadow:0 2px 8px #0008 inset}
 .roll{display:flex;overflow:auto;height:min(400px,62vh);border-radius:8px;background:#141519;margin-top:10px;overscroll-behavior:contain}
 #keys{position:sticky;left:0;z-index:2;flex:none;cursor:pointer;touch-action:pan-x pan-y}
 .rw{position:relative;flex:none}
 #pr{display:block;touch-action:pan-x pan-y;cursor:crosshair;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-#ph{position:absolute;top:0;bottom:0;left:0;background:#ff6a1a1c;border-left:2px solid var(--acc);pointer-events:none;display:none}
+#ph{position:absolute;top:0;bottom:0;left:0;background:#e5955c1c;border-left:2px solid var(--acc);pointer-events:none;display:none}
 .knobs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2px 18px}
 .knobs label,.mxr label{flex-direction:column;align-items:stretch;gap:0}
 .knobs label b,.mxr label b{display:flex;justify-content:space-between;font-weight:600;font-size:13px}
@@ -72,15 +72,15 @@ output{font:600 13px "Chakra Petch",monospace;color:var(--acc);text-align:right}
 .knobs select{margin:2px 0 4px}
 .sec{font:700 14px "Chakra Petch",sans-serif;color:var(--ink);grid-column:1/-1;margin:10px 0 2px;border-top:1px solid #ffffff12;padding-top:8px}
 .sec:first-child{border:0;margin-top:0;padding-top:0}
-canvas.wave{display:block;width:100%;height:130px;background:#1a120c;border-radius:8px;margin:10px 0;box-shadow:0 2px 6px #000a inset}
+canvas.wave{display:block;width:100%;height:130px;background:#131417;border-radius:8px;margin:10px 0;box-shadow:0 2px 6px #000a inset}
 .mxr{display:grid;grid-template-columns:minmax(0,110px) repeat(6,minmax(0,1fr)) auto;gap:4px 14px;align-items:end;padding:6px 0;border-bottom:1px solid #ffffff0d}
 .mxr>span{font-weight:600;font-size:14px;align-self:center}
 .mxr select{min-height:40px}
 .st{font-size:14px;color:var(--acc)}
-.step.acc{background:#ff6a1a;box-shadow:inset 0 5px 0 #fff3e8,0 0 16px #ff6a1acc}
-.step.gh{background:#ff6a1a66;box-shadow:0 1px 0 #ffffff14 inset,0 2px 0 #0008}
-.step.acc.now,.step.gh.now{background:#ffd2b0}
-.row.smp .name{color:#ffd2b0}
+.step.acc{background:#e5955c;box-shadow:inset 0 5px 0 #fbeee2,0 0 16px #e5955ccc}
+.step.gh{background:#e5955c66;box-shadow:0 1px 0 #ffffff14 inset,0 2px 0 #0008}
+.step.acc.now,.step.gh.now{background:#f1cfb2}
+.row.smp .name{color:#f1cfb2}
 .row.smp.sel .name{color:var(--acc)}
 .adds{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:10px}
 .box.drop{box-shadow:0 0 0 3px var(--acc),0 30px 60px -20px #000c}
@@ -95,16 +95,16 @@ kbd{font:600 12px "Chakra Petch",monospace;background:var(--case2);padding:2px 6
 .more>summary{list-style:none;display:flex;align-items:center;font:600 15px "Red Hat Text",sans-serif;background:var(--case2);border-radius:10px;min-height:44px;padding:0 14px;cursor:pointer;box-shadow:0 1px 0 #ffffff1c inset,0 3px 0 #0008}
 .more>summary::-webkit-details-marker{display:none}
 .more>summary::after{content:'';border:5px solid transparent;border-top-color:currentColor;margin:6px 0 0 8px}
-.more[open]>summary{background:var(--acc);color:#1a0d05}
+.more[open]>summary{background:var(--acc);color:#1c1610}
 .menu{position:absolute;right:0;top:calc(100% + 8px);z-index:30;display:grid;gap:10px;width:max-content;max-width:calc(100vw - 40px);padding:14px;background:#25272d;border-radius:12px;box-shadow:0 1px 0 #ffffff14 inset,0 20px 40px #000c}
 .menu label{justify-content:space-between;color:var(--ink)}
 input[type=checkbox]{accent-color:var(--acc);width:20px;height:20px;margin:0;cursor:pointer}
-.hint{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;background:#ff6a1a14;border:1px solid #ff6a1a55;border-radius:12px;padding:6px 6px 6px 14px;margin-bottom:4px;font-size:14px}
+.hint{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;background:#e5955c14;border:1px solid #e5955c55;border-radius:12px;padding:6px 6px 6px 14px;margin-bottom:4px;font-size:14px}
 .hint b{color:var(--acc)}.hint button{margin-left:auto;min-height:36px}
-#idea{box-shadow:inset 0 0 0 2px var(--acc),0 3px 0 #0008;color:#ffd2b0}
+#idea{box-shadow:inset 0 0 0 2px var(--acc),0 3px 0 #0008;color:#f1cfb2}
 .bars{display:flex;flex-wrap:wrap;gap:6px}
 .mxb{min-height:36px;padding:0 10px;font-size:13px;align-self:center}
-.mxb[aria-expanded=true]{background:var(--acc);color:#1a0d05}
+.mxb[aria-expanded=true]{background:var(--acc);color:#1c1610}
 .mxm{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,110px) repeat(4,minmax(0,1fr));gap:4px 14px}
 /* ---------- responsive layout ---------- */
 button,select,input,canvas,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -151,12 +151,12 @@ button,select,input,canvas,summary{touch-action:manipulation;-webkit-tap-highlig
  .bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:#1d1f24f2;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid #ffffff14;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
  .bnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;box-shadow:none;min-height:54px;padding:4px 0;font:600 12px "Red Hat Text",sans-serif;color:var(--dim);border-radius:12px}
  .bnav svg{width:24px;height:24px;fill:currentColor;stroke:currentColor}
- .bnav button[aria-current=true]{color:var(--acc);background:#ff6a1a1a}
+ .bnav button[aria-current=true]{color:var(--acc);background:#e5955c1a}
  .bnav button:active{transform:none}
 }
 /* ---------- song: patterns and playlist ---------- */
 #mode{min-width:92px}
-#mode.song{background:#2ec4b6;color:#06201d}
+#mode.song{background:#4fb8ad;color:#06201d}
 .pchips{display:flex;flex-wrap:wrap;gap:6px}
 .pchips button{border-left:6px solid var(--pc);padding:0 12px}
 .pchips button[aria-pressed=true]{background:#3a3d45;box-shadow:inset 0 0 0 2px var(--pc),0 3px 0 #0008}
@@ -164,17 +164,37 @@ button,select,input,canvas,summary{touch-action:manipulation;-webkit-tap-highlig
 #pl{display:block;touch-action:pan-x pan-y;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #plh{position:absolute;top:0;bottom:0;left:0;width:2px;background:#fff;box-shadow:0 0 8px #fff;pointer-events:none;display:none}
 .sbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:10px}
-#qsong{background:#2ec4b6;color:#06201d}
-.mst{background:#141519;border-radius:10px;padding:12px 14px 6px;margin-bottom:14px;box-shadow:inset 0 0 0 1px #ff6a1a33}
+#qsong{background:#4fb8ad;color:#06201d}
+.mst{background:#141519;border-radius:10px;padding:12px 14px 6px;margin-bottom:14px;box-shadow:inset 0 0 0 1px #e5955c33}
 .mst h2{margin:0}
 #mspec{height:120px}
 .mlv{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:6px 0 4px;font-variant-numeric:tabular-nums}
 .clip{font:700 12px "Chakra Petch",monospace;padding:3px 7px;border-radius:5px;background:#2a2c32;color:#6b6e76}
 .clip.on{background:#ff3b3b;color:#fff}
 .fxb{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.fxb button{border-left:4px solid #a77dff}
+.fxb button{border-left:4px solid #9b8bd9}
 [hidden]{display:none!important}
 @media(max-width:700px){.row{grid-template-columns:minmax(0,1fr);gap:2px}.steps{gap:3px}.step{min-height:30px;aspect-ratio:auto}.lcd{font-size:22px}.mxr,.mxm{grid-template-columns:repeat(2,minmax(0,1fr))}.mxr>span:first-child{grid-column:1/-1}.mxm>span:first-child{display:none}}
+
+/* ---------- calm palette: neutral controls, the warm accent only for what sounds ---------- */
+:root{--sel:#e8e6e0;--selt:#18191c;--ctl:#aab3c0}
+.tabs button[aria-selected=true],.bars button.on,.more[open]>summary,.mxb[aria-expanded=true]{background:var(--sel);color:var(--selt)}
+input[type=range],input[type=checkbox]{accent-color:var(--ctl)}
+output{color:#c7cad1}
+.st{color:#b9bcc4}
+.lcd{color:#efc49c;text-shadow:0 0 6px #e5955c40}
+.led::before{background:#8fcfac;box-shadow:0 0 6px #8fcfac80}
+.step.on{box-shadow:0 0 6px #e5955c55,0 1px 0 #fff5 inset}
+.step.acc{background:#f0b07f;box-shadow:inset 0 4px 0 #fbeee2,0 0 8px #e5955c66}
+.step.gh{background:#e5955c55}
+.hint{background:#ffffff08;border-color:#ffffff1f}
+#idea{box-shadow:inset 0 0 0 2px #e5955c99,0 3px 0 #0008;color:var(--ink)}
+.name em{background:#e5955ccc}
+.row.sel .name,.row.smp.sel .name{color:#efc49c}
+.row.smp .name{color:#d9d6cf}
+.mst{box-shadow:inset 0 0 0 1px #ffffff12}
+#ph{background:#ffffff0f;border-left-color:#ece9e2}
+@media(max-width:760px){.bnav button[aria-current=true]{color:var(--sel);background:#ffffff14}}
 </style>
 </head>
 <body>
@@ -531,7 +551,7 @@ function load(){
 function rl(s=S){return[...s.syn,...(s.smp||[]).filter(x=>x.mode==='notes')]}
 let S=fix(load()||SONGS['Hardstyle demo']());
 let hist=[],sig='',shown=-1,gpos=-1,live={},recs={};
-const PCOL=['#ff6a1a','#2ec4b6','#a77dff','#ffd23f','#ff5d8f','#5ad65a','#4aa3ff','#ff9f43'];
+const PCOL=['#e5955c','#4fb8ad','#9b8bd9','#d6bd5c','#d77c9b','#76c27a','#6aa5d9','#c9a27a'];
 const curP=()=>S.pats[S.pat],patById=id=>S.pats.find(P=>P.id===id),pcol=P=>PCOL[S.pats.indexOf(P)%PCOL.length];
 /* the editors work on the current pattern; this keeps the pattern store pointing at what they edit */
 function sync(){const P=curP();if(!P)return;P.p=S.p;P.len=S.len;for(const y of[...S.syn,...S.smp])P.n[y.id]=y.notes;for(const y of S.smp)P.sp[y.id]=y.p}
@@ -853,10 +873,10 @@ function fit(c){const w=c.clientWidth,h=c.clientHeight,r=devicePixelRatio||1;if(
 function minis(){
  for(const c of $('grid').querySelectorAll('canvas.mini')){
   const y=rl().find(z=>z.id===c.dataset.sel),f=fit(c);if(!y||!f)continue;const[g,w,h]=f;
-  g.strokeStyle='#ff6a1a22';for(let i=1;i<4;i++){g.beginPath();g.moveTo(w*i/4,0);g.lineTo(w*i/4,h);g.stroke()}
+  g.strokeStyle='#e5955c22';for(let i=1;i<4;i++){g.beginPath();g.moveTo(w*i/4,0);g.lineTo(w*i/4,h);g.stroke()}
   const ns=y.notes.filter(n=>n.s<S.len);if(!ns.length)continue;
   let lo=Math.min(...ns.map(n=>n.n)),hi=Math.max(...ns.map(n=>n.n));if(hi-lo<6){lo-=3;hi+=3}
-  const pg=S.page*16,mu=S.mute[y.id];g.fillStyle=mu?'#55585f':'#ff6a1a';
+  const pg=S.page*16,mu=S.mute[y.id];g.fillStyle=mu?'#55585f':'#e5955c';
   for(const n of ns){const x=(n.s-pg)/16*w,ww=n.l/16*w;if(x+ww<0||x>w)continue;g.fillRect(x+1,4+(hi-n.n)/(hi-lo)*(h-11),Math.max(2,ww-2),3)}
  }
 }
@@ -870,13 +890,13 @@ function drawPR(){
   if(m%12===0){k.fillStyle='#16171a';k.font='600 10px "Chakra Petch",monospace';k.fillText(nname(m),4,yy+RH-3)}}
  const g=pr.getContext('2d');g.scale(r,r);
  const sc=SCALES[S.scale];for(let m=LO;m<=HI;m++){const ins=sc.includes(((m-S.key)%12+12)%12);g.fillStyle=ins?(m%12===S.key?'#2f2a27':'#26282d'):'#18191c';g.fillRect(0,(HI-m)*RH,W,RH-1)}
- for(let s=0;s<=S.len;s++){g.fillStyle=s%16===0?'#ff6a1a66':s%4===0?'#ffffff26':'#ffffff0c';g.fillRect(Math.round(s*cw),0,s%16===0?2:1,H)}
+ for(let s=0;s<=S.len;s++){g.fillStyle=s%16===0?'#e5955c66':s%4===0?'#ffffff26':'#ffffff0c';g.fillRect(Math.round(s*cw),0,s%16===0?2:1,H)}
  for(const z of rl())if(z!==y){g.fillStyle='#ffffff16';for(const n of z.notes)if(n.n>=LO&&n.n<=HI)g.fillRect(n.s*cw+1,(HI-n.n)*RH+2,n.l*cw-2,RH-5)}
  if(!y)return;
  g.font='600 10px "Chakra Petch",monospace';
  for(const n of y.notes){if(n.n<LO||n.n>HI)continue;const x=n.s*cw+1,yy=(HI-n.n)*RH+1,w=n.l*cw-2;
-  g.globalAlpha=0.4+0.6*(n.v??0.9);g.fillStyle='#ff6a1a';g.fillRect(x,yy,w,RH-3);g.globalAlpha=1;g.fillStyle='#ffb08a';g.fillRect(x,yy,w,2);g.fillStyle='#a13d08';g.fillRect(x+w-3,yy,3,RH-3);
-  if(w>28){g.fillStyle='#1a0d05';g.fillText(nname(n.n),x+3,yy+RH-5)}}
+  g.globalAlpha=0.4+0.6*(n.v??0.9);g.fillStyle='#e5955c';g.fillRect(x,yy,w,RH-3);g.globalAlpha=1;g.fillStyle='#ecb98f';g.fillRect(x,yy,w,2);g.fillStyle='#a13d08';g.fillRect(x+w-3,yy,3,RH-3);
+  if(w>28){g.fillStyle='#1c1610';g.fillText(nname(n.n),x+3,yy+RH-5)}}
 }
 const cv=$('wave');let wt,wdata=null;
 function wave(){if(S.tab!=='kick')return;clearTimeout(wt);wt=setTimeout(renderWave,50)}
@@ -888,13 +908,13 @@ function renderWave(){
 }
 function drawWave(){
  const f=fit(cv);if(!f)return;const[g,w,h]=f;
- g.strokeStyle='#ff6a1a33';g.beginPath();g.moveTo(0,h/2);g.lineTo(w,h/2);g.stroke();
+ g.strokeStyle='#e5955c33';g.beginPath();g.moveTo(0,h/2);g.lineTo(w,h/2);g.stroke();
  if(!wdata)return;
  let pk=0;for(let i=0;i<wdata.length;i+=4)pk=Math.max(pk,Math.abs(wdata[i]));
- const sc=pk?0.9/pk:1,step=wdata.length/w;g.fillStyle='#ff6a1a';
+ const sc=pk?0.9/pk:1,step=wdata.length/w;g.fillStyle='#e5955c';
  for(let x=0;x<w;x++){let mn=1,mx=-1;for(let i=Math.floor(x*step);i<Math.floor((x+1)*step);i++){const v=wdata[i];if(v<mn)mn=v;if(v>mx)mx=v}
   if(mx<mn)continue;const y1=h/2-mx*sc*h/2,y2=h/2-mn*sc*h/2;g.fillRect(x,y1,1,Math.max(1,y2-y1))}
- g.fillStyle='#c8662f';g.font='600 12px "Chakra Petch",monospace';g.fillText(`${S.kick.dec} ms`,w-60,h-8);
+ g.fillStyle='#8e8f96';g.font='600 12px "Chakra Petch",monospace';g.fillText(`${S.kick.dec} ms`,w-60,h-8);
 }
 const ro=new ResizeObserver(()=>{drawPL();drawPR();drawVel();minis();drawWave();drawSmp()});ro.observe($('roll'));ro.observe($('plw'));ro.observe(cv);ro.observe($('mwave'));
 
@@ -960,9 +980,9 @@ function drawPL(){
  const bars=Math.min(256,Math.max(16,songBars()+8)),r=devicePixelRatio||1;plBW=Math.max(44,Math.floor(w.clientWidth/Math.min(bars,24)));
  const W=bars*plBW,H=PLH+LANES*LH;c.style.width=W+'px';c.style.height=H+'px';c.width=W*r;c.height=H*r;const g=c.getContext('2d');g.scale(r,r);
  g.fillStyle='#1d1f24';g.fillRect(0,0,W,PLH);g.font='600 11px "Chakra Petch",monospace';
- for(let b=0;b<bars;b++){const x=b*plBW;g.fillStyle=b%4===0?'#ff6a1a55':'#ffffff14';g.fillRect(x,0,1,H);if(b%(plBW<56?2:1)===0){g.fillStyle=b%4===0?'#ffb08a':'#9a9ca3';g.fillText(String(b+1),x+4,17)}}
+ for(let b=0;b<bars;b++){const x=b*plBW;g.fillStyle=b%4===0?'#e5955c55':'#ffffff14';g.fillRect(x,0,1,H);if(b%(plBW<56?2:1)===0){g.fillStyle=b%4===0?'#ecb98f':'#9a9ca3';g.fillText(String(b+1),x+4,17)}}
  for(let l=0;l<LANES;l++){g.fillStyle=l%2?'#17181c':'#141519';g.fillRect(0,PLH+l*LH,W,LH);g.fillStyle='#ffffff0d';g.fillRect(0,PLH+l*LH,W,1)}
- for(let b=0;b<bars;b++){g.fillStyle=b%4===0?'#ff6a1a33':'#ffffff0c';g.fillRect(b*plBW,PLH,1,H-PLH)}
+ for(let b=0;b<bars;b++){g.fillStyle=b%4===0?'#e5955c33':'#ffffff0c';g.fillRect(b*plBW,PLH,1,H-PLH)}
  g.font='700 12px "Red Hat Text",sans-serif';
  for(const cl of S.song.clips){const P=patById(cl.p);if(!P)continue;const x=cl.bar*plBW+1,y=PLH+cl.lane*LH+3,w2=P.len/16*plBW-2,h=LH-6,col=pcol(P);
   g.fillStyle=col+'40';g.fillRect(x,y,w2,h);g.fillStyle=col;g.fillRect(x,y,w2,3);g.fillRect(x,y,3,h);
@@ -1030,7 +1050,7 @@ function meter(){
  if(pk>=0.92)MBUF.cl=performance.now();$('mclip').classList.toggle('on',performance.now()-(MBUF.cl||0)<600);
  const c=$('mspec'),f=fit(c);if(!f)return;const[g,w,h]=f,sr=an.context.sampleRate,B=72,lo=Math.log(30),hiF=Math.log(18000);
  g.fillStyle='#ffffff10';for(const hz of[100,1000,10000]){const x=(Math.log(hz)-lo)/(hiF-lo)*w;g.fillRect(x,0,1,h);g.fillText(hz<1000?hz+'':hz/1000+'k',x+3,12)}
- const gr=g.createLinearGradient(0,h,0,0);gr.addColorStop(0,'#ff6a1a');gr.addColorStop(0.6,'#ffb347');gr.addColorStop(1,'#2ec4b6');g.fillStyle=gr;
+ const gr=g.createLinearGradient(0,h,0,0);gr.addColorStop(0,'#e5955c');gr.addColorStop(0.6,'#e3c27e');gr.addColorStop(1,'#4fb8ad');g.fillStyle=gr;
  for(let i=0;i<B;i++){const f0=Math.exp(lo+(hiF-lo)*i/B),f1=Math.exp(lo+(hiF-lo)*(i+1)/B);let a=Math.max(1,Math.floor(f0/sr*an.fftSize)),b=Math.max(a+1,Math.ceil(f1/sr*an.fftSize)),m=-140;
   for(let k=a;k<b&&k<n;k++)m=Math.max(m,MBUF.f[k]);const v=Math.max(0,Math.min(1,(m+95)/85)),x=i/B*w;g.fillRect(x+1,h-v*h,w/B-2,v*h)}
 }
@@ -1356,9 +1376,9 @@ function drawSmp(){
   for(let x=0;x<w;x++){let lo=0,hi=0;const e=Math.floor((x+1)*st);for(let i=Math.floor(x*st);i<e;i+=4){const v=d[i];if(v<lo)lo=v;if(v>hi)hi=v}pk[x*2]=lo;pk[x*2+1]=hi;mx=Math.max(mx,hi,-lo)}
   for(let i=0;i<pk.length;i++)pk[i]/=mx||1;PK[key]=pk}
  const x0=y.st*w,x1=y.en*w;
- for(let x=0;x<w;x++){const i=y.rev?w-1-x:x,lo=pk[i*2],hi=pk[i*2+1];g.fillStyle=x>=x0&&x<=x1?'#ff6a1a':'#5a3a28';g.fillRect(x,h/2-hi*h*0.45,1,Math.max(1,(hi-lo)*h*0.45))}
+ for(let x=0;x<w;x++){const i=y.rev?w-1-x:x,lo=pk[i*2],hi=pk[i*2+1];g.fillStyle=x>=x0&&x<=x1?'#e5955c':'#3b3936';g.fillRect(x,h/2-hi*h*0.45,1,Math.max(1,(hi-lo)*h*0.45))}
  g.fillStyle='#00000066';g.fillRect(0,0,x0,h);g.fillRect(x1,0,w-x1,h);
- g.fillStyle='#ffd2b0';for(const x of[x0,x1]){g.fillRect(x-1,0,2,h);g.fillRect(x-6,0,12,10)}
+ g.fillStyle='#f1cfb2';for(const x of[x0,x1]){g.fillRect(x-1,0,2,h);g.fillRect(x-6,0,12,10)}
 }
 let mdrag=null;
 $('mwave').addEventListener('pointerdown',e=>{const y=smpSel();if(!y||!SB[y.id])return;const r=$('mwave').getBoundingClientRect(),f=(e.clientX-r.left)/r.width;
@@ -1388,10 +1408,10 @@ $('mfile').onchange=e=>{importFiles([...e.target.files]);e.target.value=''};
 function drawVel(){
  const c=$('vel'),y=tgt(),W=Math.round(S.len*cw),H=64,r=devicePixelRatio||1;
  c.style.width=W+'px';c.width=W*r;c.height=H*r;const g=c.getContext('2d');g.scale(r,r);
- for(let s=0;s<=S.len;s+=4){g.fillStyle=s%16===0?'#ff6a1a44':'#ffffff14';g.fillRect(Math.round(s*cw),0,1,H)}
+ for(let s=0;s<=S.len;s+=4){g.fillStyle=s%16===0?'#e5955c44':'#ffffff14';g.fillRect(Math.round(s*cw),0,1,H)}
  if(!y)return;
  for(const n of y.notes){const v=n.v??0.9,x=n.s*cw+Math.min(cw/2,6),top=H-4-(H-10)*v;
-  g.fillStyle='#ff6a1a';g.globalAlpha=0.4+0.6*v;g.fillRect(x-1,top,3,H-4-top);g.globalAlpha=1;g.beginPath();g.arc(x+0.5,top,4,0,7);g.fill()}
+  g.fillStyle='#e5955c';g.globalAlpha=0.4+0.6*v;g.fillRect(x-1,top,3,H-4-top);g.globalAlpha=1;g.beginPath();g.arc(x+0.5,top,4,0,7);g.fill()}
  $('vw').scrollLeft=$('roll').scrollLeft;
 }
 let vdrag=false;
