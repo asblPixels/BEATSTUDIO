@@ -50,7 +50,7 @@ Les logiciels de musique assistée par ordinateur sont puissants, mais il faut l
 | 🎛️ **Un vrai studio** | Séquenceur de batterie, générateur de kick, synthés polyphoniques, piano roll, samples, **enregistrement au micro**, mixeur avec solo et sidechain, ligne du temps pour monter le morceau, **export des pistes séparées**. |
 | 🎚️ **Un son actuel** | Supersaws à 7 voix, filtres 24 dB, LFO calé sur le tempo, distorsion, réverb, delay ping-pong, bus master compressé et limité. |
 | 💎 **Outils premium** | Mastering en un clic avec analyseur de spectre, effets de transition (riser, downlifter, impact, cymbale inversée) automation de volume et de filtre **par piste**, et automations par pattern (filtre qui s'ouvre, montée passe-haut, fondus). |
-| 🎼 **Impossible de jouer faux** | *Snap to key*, accords dans la tonalité en un clic, générateurs de mélodie et de basse qui suivent la grille d'accords. |
+| 🎼 **Impossible de jouer faux** | *Snap to key*, **séquenceur d'accords** (4 accords à choisir, ou une progression toute faite), générateurs de mélodie et de basse qui suivent la grille d'accords. |
 | 👁️ **Agréable à l'œil** | Interface sombre et neutre : la couleur chaude est réservée à ce qui joue (pas, notes, lecture), les réglages restent discrets. Moins de fatigue pendant les longues sessions. |
 | 📱 **Partout** | Navigateur sur PC, Mac, Linux ou Chromebook, tablette, téléphone, et une appli Android qui marche hors ligne. |
 | 💾 **Prêt à partager** | Export WAV 24 bits pour travailler, MP3 320 kbps pour les réseaux et le téléphone. |
@@ -103,8 +103,20 @@ Un style règle **tout d'un coup** : tempo, tonalité, gamme, swing, rythme de b
 - **8 sons synthétisés** : kick, snare, clap, charleston fermée et ouverte, tom, rim, cowbell.
 - Séquenceur de **16 pas par mesure**, boucles de **1, 2 ou 4 mesures**.
 - **Vélocité par pas**, sans menu : 1 clic = coup normal, 2 = **accent**, 3 = **coup fantôme**, 4 = effacer.
-- **8 rythmes** prêts à l'emploi : Four on the floor, Hardstyle, Uptempo, Techno, Breakbeat, etc.
-- **4 kits** : Classic, 808, Hard, Lo-fi.
+- **Menu Drum pattern** : 31 rythmes rangés par genre, plus 5 fills. Choisir un rythme lance la lecture pour l'entendre tout de suite.
+
+| Genre | Rythmes |
+|---|---|
+| **Hard dance** | Hardstyle, Rawstyle, Uptempo, Hardcore, Frenchcore, Jumpstyle, Gabber rush |
+| **Techno et house** | Four on the floor, Techno, Hard techno, Minimal, Tech house, Deep house, Trance, Psytrance, Disco |
+| **Bass music** | Drum & Bass, Jungle, Breakbeat, Dubstep halftime, UK garage 2-step, Future bass |
+| **Hip-hop et urbain** | Trap, Drill, Boom bap, Lo-fi, Reggaeton, Afro house |
+| **Groove** | Funk, Rock, Electro |
+| **Fills** | Snare roll, Tom fill, Clap build, Hat roll, Drop stop |
+
+- Les rythmes contiennent déjà des **accents** et des **coups fantômes**.
+- Les **fills** ne réécrivent que la **dernière mesure** et que leurs propres pistes : le reste du rythme est gardé. Parfait pour annoncer un drop.
+- **8 kits** : Classic, 808, Hard, Lo-fi, Techno, Gabber, Trap, Vintage.
 - **Copy bar to all** recopie la mesure affichée sur toutes les autres.
 - Le point à gauche de chaque piste la **coupe ou la rallume**.
 - Les synthés et samples apparaissent aussi dans la grille, avec un aperçu de leurs notes. Un clic dessus ouvre leur éditeur.
@@ -152,8 +164,32 @@ Le kick est le cœur d'un morceau électronique : il a son propre module.
 - **Changer la tonalité transpose tout le projet**, tous patterns compris. Changer la gamme recale les notes dessus.
 - **Ligne de vélocité** sous la grille, et bouton **Humanize** pour un jeu plus vivant.
 - Gamme surlignée, et **notes des autres pistes en transparence** pour caler la basse sur les accords.
+- **Séquenceur d'accords** au-dessus de la grille (voir ci-dessous).
 - **Générateur** dans la tonalité, sur une grille d'accords commune à toutes les pistes : mélodie à motif, accords tenus, stabs, accords à 7e, arpège, acid, basse offbeat, rolling, pulsée, house, longue, 808, wobble, sub. **Chaque son choisit le bon générateur tout seul.**
 - Sur écran tactile, la grille **défile au doigt** (voir [Raccourcis et gestes](#raccourcis-et-gestes)).
+
+#### Séquenceur d'accords
+
+La ligne **Chords** montre les **4 accords** du pattern, avec leur nom et leur degré (par exemple `Am · i`, `F · VI`). Toutes les pistes s'appuient dessus.
+
+- **Change un accord** dans sa liste : seuls les accords de la tonalité sont proposés, donc rien ne sonne faux. L'accord choisi se fait entendre, et **les notes déjà écrites sous cet accord le suivent** (mélodie, basse, accords) en restant dans la gamme.
+- **Progression…** applique une suite toute faite :
+
+| En mineur | En majeur |
+|---|---|
+| Epic · i VI III VII | Pop · I V vi IV |
+| Sad · i iv VI v | Uplifting · IV V I vi |
+| Andalusian · i VII VI v | Fifties · I vi IV V |
+| Anthem · VI VII i v | Ballad · I IV vi V |
+| Trance · i VI VII iv | Feel good · I IV I V |
+| Tension · i iv v VI | Two chords · I IV I IV |
+| Two chords · i VI i VI | One chord · I I I I |
+| One chord · i i i i | |
+
+- **Hear** joue les 4 accords à la suite.
+- **Chaque pattern a sa propre grille** : un *Break* peut passer sur d'autres accords que le *Drop*.
+- **Generate** et **New idea** écrivent ensuite sur ces accords.
+- Sur une boucle d'**une mesure**, seuls les deux premiers accords sont joués ; les autres sont grisés.
 
 ### 6. Samples
 
@@ -320,7 +356,7 @@ Il ne reste qu'à retoucher.
 ## Méthodes de travail
 
 **Faire un drop hardstyle**
-1. Style *Hardstyle*, puis **New idea** jusqu'à une grille d'accords qui accroche.
+1. Style *Hardstyle*, puis **New idea** jusqu'à une grille d'accords qui accroche, ou choisis une **Progression** (*Epic*, *Anthem*) dans la ligne Chords.
 2. Onglet **Kick** : preset *Hardstyle* ou *Raw*, puis monte le drive du kick dans le mixeur.
 3. Onglet **Synth**, piste Lead : preset *Euphoric supersaw* ou *Raw screech*.
 4. **Mixer** : sidechain sur le lead et le pad pour laisser respirer le kick.
@@ -378,7 +414,7 @@ L'interface **s'adapte toute seule** à l'écran.
 
 ## Application Android
 
-**[⬇ Télécharger BeatStudio.apk](BeatStudio.apk)** : version 1.5, environ 170 Ko, Android 5 à Android 16.
+**[⬇ Télécharger BeatStudio.apk](BeatStudio.apk)** : version 1.6, environ 175 Ko, Android 5 à Android 16.
 
 - **Fonctionne hors ligne**, export MP3 compris : tout est embarqué dans l'appli.
 - Les exports et projets passent par la fenêtre **Enregistrer sous** d'Android : tu choisis le dossier.
@@ -434,9 +470,9 @@ Une petite vibration confirme l'appui long.
 | | |
 |---|---|
 | Moteur audio | Web Audio API, séquenceur à anticipation, synthèse en temps réel |
-| Batterie | 8 sons synthétisés, 4 kits, 16 pas par mesure, 3 niveaux de vélocité |
+| Batterie | 8 sons synthétisés, 8 kits, 16 pas par mesure, 3 niveaux de vélocité |
 | Synthés | jusqu'à 8, polyphoniques, 2 oscillateurs + sub, unisson 7 voix, filtre 24 dB, ADSR, LFO, enveloppe de pitch |
-| Presets | 14 styles, 19 synthés, 11 kicks, 8 rythmes, 4 kits |
+| Presets | 14 styles, 19 synthés, 11 kicks, 31 rythmes et 5 fills, 8 kits, 15 progressions d'accords |
 | Morceau | patterns multiples, ligne du temps à 6 pistes |
 | Boucles | 1, 2 ou 4 mesures |
 | Effets | distorsion 4 types, EQ 2 bandes, filtre DJ, réverb à convolution, delay ping-pong, sidechain |
