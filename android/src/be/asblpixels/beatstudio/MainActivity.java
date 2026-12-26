@@ -1,6 +1,10 @@
 package be.asblpixels.beatstudio;
 
+import android.Manifest;
 import android.app.Activity;
+import android.content.pm.PackageManager;
+import android.os.Build;
+import android.webkit.PermissionRequest;
 import android.content.Intent;
 import android.graphics.Color;
 import android.net.Uri;
@@ -24,7 +28,8 @@ import java.io.OutputStream;
 /* Beat Studio in a WebView. The page lives in assets and is served on a private https address,
    so it works offline and keeps its storage like a normal website. */
 public class MainActivity extends Activity {
-    private static final int PICK = 1, SAVE = 2;
+    private static final int PICK = 1, SAVE = 2, MIC = 3;
+    private PermissionRequest micReq;
     private static final String HOST = "appassets.androidplatform.net";
     private WebView web;
     private ValueCallback<Uri[]> picker;
@@ -61,6 +66,18 @@ public class MainActivity extends Activity {
             }
         });
         web.setWebChromeClient(new WebChromeClient() {
+            /* "Record mic" in the page: ask Android for the microphone the first time, then hand it to the page */
+            @Override
+            public void onPermissionRequest(final PermissionRequest r) {
+                runOnUiThread(new Runnable() { public void run() {
+                    boolean mic = false;
+                    for (String x : r.getResources()) if (PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(x)) mic = true;
+                    if (!mic || !HOST.equals(r.getOrigin().getHost())) { r.deny(); return; }
+                    if (Build.VERSION.SDK_INT < 23 || checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED)
+                        r.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE});
+                    else { if (micReq != null) micReq.deny(); micReq = r; requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, MIC); }
+                }});
+            }
             @Override
             public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams p) {
                 if (picker != null) picker.onReceiveValue(null);
@@ -134,6 +151,14 @@ public class MainActivity extends Activity {
                 done(false);
             }
         }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int req, String[] perms, int[] res) {
+        if (req != MIC || micReq == null) return;
+        if (res.length > 0 && res[0] == PackageManager.PERMISSION_GRANTED) micReq.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE});
+        else micReq.deny();
+        micReq = null;
     }
 
     @Override

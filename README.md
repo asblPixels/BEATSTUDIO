@@ -47,9 +47,9 @@ Les logiciels de musique assistée par ordinateur sont puissants, mais il faut l
 | | |
 |---|---|
 | ⚡ **Du son en un clic** | Choisis un style : tempo, tonalité, batterie, basse, accords et mélodie sont prêts, et la lecture démarre. Tu pars d'une boucle qui sonne, pas d'une page blanche. |
-| 🎛️ **Un vrai studio** | Séquenceur de batterie, générateur de kick, synthés polyphoniques, piano roll, samples, mixeur avec sidechain, et une ligne du temps pour monter le morceau. |
+| 🎛️ **Un vrai studio** | Séquenceur de batterie, générateur de kick, synthés polyphoniques, piano roll, samples, **enregistrement au micro**, mixeur avec solo et sidechain, ligne du temps pour monter le morceau, **export des pistes séparées**. |
 | 🎚️ **Un son actuel** | Supersaws à 7 voix, filtres 24 dB, LFO calé sur le tempo, distorsion, réverb, delay ping-pong, bus master compressé et limité. |
-| 💎 **Outils premium** | Mastering en un clic avec analyseur de spectre, effets de transition (riser, downlifter, impact, cymbale inversée) et automations par pattern (filtre qui s'ouvre, montée passe-haut, fondus). |
+| 💎 **Outils premium** | Mastering en un clic avec analyseur de spectre, effets de transition (riser, downlifter, impact, cymbale inversée) automation de volume et de filtre **par piste**, et automations par pattern (filtre qui s'ouvre, montée passe-haut, fondus). |
 | 🎼 **Impossible de jouer faux** | *Snap to key*, accords dans la tonalité en un clic, générateurs de mélodie et de basse qui suivent la grille d'accords. |
 | 👁️ **Agréable à l'œil** | Interface sombre et neutre : la couleur chaude est réservée à ce qui joue (pas, notes, lecture), les réglages restent discrets. Moins de fatigue pendant les longues sessions. |
 | 📱 **Partout** | Navigateur sur PC, Mac, Linux ou Chromebook, tablette, téléphone, et une appli Android qui marche hors ligne. |
@@ -164,6 +164,16 @@ Le kick est le cœur d'un morceau électronique : il a son propre module.
   - **mélodique** dans le piano roll (*vocal chops*, sample joué au clavier).
 - Les samples restent dans le navigateur de l'appareil d'une session à l'autre.
 
+#### Enregistrer au micro
+
+Le bouton **Record mic**, sous la grille de batterie, enregistre ta voix ou un instrument **pendant que la boucle joue** :
+
+1. Mets un casque, pour que le micro ne reprenne pas la musique.
+2. Appuie sur **Record mic** : la boucle repart du début et l'enregistrement commence. Le chrono s'affiche.
+3. Appuie sur **Stop recording**.
+
+La prise devient une nouvelle piste sample, posée au début du pattern et **calée sur la boucle** (le retard du micro et des haut-parleurs est compensé). L'éditeur de sample s'ouvre pour la découper, la transposer ou la jouer au piano roll. Le navigateur, ou l'appli Android, demande l'autorisation du micro la première fois.
+
 ### 7. Mixeur et effets
 
 ![Mixeur](docs/mixer.jpg)
@@ -175,7 +185,25 @@ Chaque piste a sa tranche :
 - Envois vers la **réverb** et le **delay ping-pong**.
 - **Sidechain** sur le kick : l'effet de « pompe » indispensable en électro.
 - Sous **More** : **drive** et type de distorsion (*soft, hard, fold, crush*), égaliseur **grave et aigu ±12 dB**.
+- **S** (solo) devant le nom : n'entendre que cette piste, toucher encore pour tout réentendre. Les autres pistes s'éteignent aussi dans la grille.
 - **Double-clic** sur un curseur pour le remettre à zéro.
+
+#### Automation par piste
+
+Sous la section Master, la zone **Automation** fait varier le **volume** ou le **filtre** d'une piste au fil du pattern :
+
+1. Choisis la **piste** (un **●** marque celles qui ont déjà une automation dans ce pattern) et le paramètre : **Volume** ou **Filter**.
+2. **Dessine** la courbe à la souris ou au doigt, pas par pas, ou choisis une **forme** toute faite.
+3. **Clear** efface la courbe.
+
+| Forme | Effet |
+|---|---|
+| **Ramp up** / **Ramp down** | Montée ou descente sur tout le pattern (fade, filtre qui s'ouvre) |
+| **Wobble 1/4** / **Wobble 1/2** | Va-et-vient régulier, calé sur le tempo |
+| **Pump** | Effet de pompe à chaque temps, comme un sidechain |
+| **Gate 1/8** | Hachage rythmique en croches (*trance gate*) |
+
+Pour le filtre, le haut de la zone est un passe-haut (son plus fin), le bas un passe-bas (son plus sombre), le milieu laisse le son intact. Chaque pattern garde ses propres courbes : un *Break* peut filtrer la basse pendant que le *Drop* la laisse passer. Les courbes sont lissées pour éviter les clics, et elles sont incluses dans les exports.
 
 #### Master : mastering et analyseur
 
@@ -277,7 +305,7 @@ Il ne reste qu'à retoucher.
 
 - **Tap** : tape le tempo en rythme.
 - **Rec** : pendant la lecture, ce que tu joues au clavier s'enregistre dans la boucle.
-- **Undo**, ou `Ctrl` + `Z`.
+- **Undo** et **Redo**, ou `Ctrl` + `Z` et `Ctrl` + `Y`.
 - Passer de 1 à 2 ou 4 mesures **recopie la boucle** au lieu de laisser du vide.
 - Menu **More** :
   - **métronome** ;
@@ -324,8 +352,9 @@ Il ne reste qu'à retoucher.
 2. **Export WAV** : le fichier tourne en boucle sans clic, au tempo indiqué dans son nom.
 
 **Sortir des pistes séparées (stems)**
-1. Coupe toutes les pistes sauf une avec le point à gauche de leur nom.
-2. Exporte en WAV, puis recommence pour chaque piste. Tous les fichiers ont la même longueur et se calent ensemble.
+1. Choisis le mode : **Pattern** pour la boucle, **Song** pour le morceau entier.
+2. **More → Export stems (WAV)** : un fichier WAV par piste, dans un seul zip.
+3. Les pistes muettes et les pistes coupées sont ignorées. Tous les fichiers ont la même longueur et se calent ensemble dans n'importe quel logiciel. Le traitement master n'est pas appliqué, pour garder de la marge au mixage.
 
 ---
 
@@ -349,11 +378,12 @@ L'interface **s'adapte toute seule** à l'écran.
 
 ## Application Android
 
-**[⬇ Télécharger BeatStudio.apk](BeatStudio.apk)** : version 1.4, environ 165 Ko, Android 5 à Android 16.
+**[⬇ Télécharger BeatStudio.apk](BeatStudio.apk)** : version 1.5, environ 170 Ko, Android 5 à Android 16.
 
 - **Fonctionne hors ligne**, export MP3 compris : tout est embarqué dans l'appli.
 - Les exports et projets passent par la fenêtre **Enregistrer sous** d'Android : tu choisis le dossier.
 - L'import de samples ouvre le **sélecteur de fichiers** du téléphone.
+- **Record mic** utilise le micro du téléphone ; Android demande l'autorisation la première fois.
 - L'écran reste allumé pendant que l'appli est ouverte ; la musique s'arrête quand tu la quittes.
 - Signée, et construite pour Android 15 afin d'être acceptée par Google Play Protect.
 
@@ -374,6 +404,7 @@ Pour mettre à jour, installe la nouvelle version par-dessus : tes projets sont 
 |---|---|
 | `Espace` | Lecture / stop |
 | `Ctrl` + `Z` | Annuler |
+| `Ctrl` + `Y` (ou `Ctrl` + `Maj` + `Z`) | Refaire |
 | `A W S E D F T G Y H U J K` | Jouer la piste sélectionnée comme un piano (par position, en AZERTY comme en QWERTY) |
 | `Z` / `X` (par position) | Octave − / + |
 
@@ -410,13 +441,14 @@ Une petite vibration confirme l'appui long.
 | Boucles | 1, 2 ou 4 mesures |
 | Effets | distorsion 4 types, EQ 2 bandes, filtre DJ, réverb à convolution, delay ping-pong, sidechain |
 | Master | 7 presets de mastering, EQ grave et aigu, largeur stéréo, glue, loudness, limiteur, écrêtage doux, analyseur de spectre et crêtemètre |
-| Automations | 5 Pattern FX : filtre qui s'ouvre ou se ferme, montée passe-haut, fondus |
+| Automations | volume et filtre par piste (dessin libre ou 6 formes), 5 Pattern FX : filtre qui s'ouvre ou se ferme, montée passe-haut, fondus |
 | Effets de transition | riser, cymbale inversée, downlifter, impact |
-| Export | WAV 24 bits / 44,1 kHz, MP3 320 kbps |
+| Export | WAV 24 bits / 44,1 kHz, MP3 320 kbps, stems WAV (une piste par fichier, en zip) |
+| Enregistrement | micro, calé sur la boucle |
 | Import | WAV, MP3, OGG, FLAC, M4A |
 | Navigateurs | Firefox et navigateurs basés sur Chromium (Chrome, Edge, Brave, Opera) |
 | Android | 5.0 et plus, appli hors ligne |
-| Poids | une page d'environ 100 Ko, une appli d'environ 160 Ko |
+| Poids | une page d'environ 100 Ko, une appli d'environ 170 Ko |
 
 ---
 
@@ -438,7 +470,7 @@ Dans **More**, laisse le buffer sur « Large, stable ». Ferme les onglets lourd
 Oui. Ce que tu crées avec Beat Studio t'appartient, et l'outil lui-même est sous CC0.
 
 **Je peux continuer mon morceau dans un autre logiciel (FL Studio, Ableton, Cubase…) ?**
-Oui : exporte en WAV, le morceau entier ou des pistes séparées (voir [Méthodes de travail](#méthodes-de-travail)), puis importe les fichiers. Le tempo est écrit dans le nom du fichier.
+Oui : **More → Export stems (WAV)** donne une piste par fichier, ou exporte le morceau entier en WAV, puis importe les fichiers. Le tempo est écrit dans le nom du fichier.
 
 **Ça tourne sur un vieil ordinateur ?**
 Beat Studio est léger : une page d'environ 100 Ko, sans framework. Un PC de bureau modeste sous Linux ou Windows suffit.
@@ -447,7 +479,9 @@ Beat Studio est léger : une page d'environ 100 Ko, sans framework. Un PC de bur
 
 ## Limites connues
 
-- Pas d'enregistrement au micro. Pour le chant, enregistre-le dans un autre logiciel et importe le fichier comme sample.
+- L'enregistrement au micro se fait en une prise, sans retour du son du micro dans le casque. Pour un chant très précis, un logiciel dédié reste plus adapté.
+- Le micro peut être bloqué quand Beat Studio est ouvert dans une page intégrée ; le site GitHub Pages et l'appli Android l'autorisent.
+- Sur téléphone, un export de stems de plus de 90 Mo est refusé : passe en mode Pattern ou coupe des pistes.
 - 8 samples maximum par projet, effets de transition compris.
 - Les samples ne sont pas inclus dans le fichier projet : sur un autre appareil, il faut les réimporter.
 - Le MP3 ajoute toujours un court silence au début et à la fin ; pour une boucle parfaite, prends le WAV.
