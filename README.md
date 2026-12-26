@@ -49,6 +49,7 @@ Les logiciels de musique assistée par ordinateur sont puissants, mais il faut l
 | ⚡ **Du son en un clic** | Choisis un style : tempo, tonalité, batterie, basse, accords et mélodie sont prêts, et la lecture démarre. Tu pars d'une boucle qui sonne, pas d'une page blanche. |
 | 🎛️ **Un vrai studio** | Séquenceur de batterie, générateur de kick, synthés polyphoniques, piano roll, samples, mixeur avec sidechain, et une ligne du temps pour monter le morceau. |
 | 🎚️ **Un son actuel** | Supersaws à 7 voix, filtres 24 dB, LFO calé sur le tempo, distorsion, réverb, delay ping-pong, bus master compressé et limité. |
+| 💎 **Outils premium** | Mastering en un clic avec analyseur de spectre, effets de transition (riser, downlifter, impact, cymbale inversée) et automations par pattern (filtre qui s'ouvre, montée passe-haut, fondus). |
 | 🎼 **Impossible de jouer faux** | *Snap to key*, accords dans la tonalité en un clic, générateurs de mélodie et de basse qui suivent la grille d'accords. |
 | 📱 **Partout** | Navigateur sur PC, Mac, Linux ou Chromebook, tablette, téléphone, et une appli Android qui marche hors ligne. |
 | 💾 **Prêt à partager** | Export WAV 24 bits pour travailler, MP3 320 kbps pour les réseaux et le téléphone. |
@@ -175,7 +176,26 @@ Chaque piste a sa tranche :
 - Sous **More** : **drive** et type de distorsion (*soft, hard, fold, crush*), égaliseur **grave et aigu ±12 dB**.
 - **Double-clic** sur un curseur pour le remettre à zéro.
 
-**Bus master** : compresseur de liaison (*glue*), limiteur et écrêtage doux. Le son sort fort et propre, sans saturation numérique.
+#### Master : mastering et analyseur
+
+En haut de l'onglet **Mixer**, la section **Master** finit le mix entier, comme un ingénieur de mastering.
+
+- **7 presets de mastering** en un clic :
+
+| Preset | Caractère |
+|---|---|
+| **Clean** | Neutre, le son d'origine |
+| **Warm** | Bas plus ronds, aigus adoucis |
+| **Bright** | Aigus ouverts, plus large |
+| **Loud** | Plus dense et plus fort |
+| **Club** | Gros bas, punch, pour les systèmes son |
+| **Hard dance** | Le plus fort et le plus large, pour le hardstyle et l'uptempo |
+| **Lo-fi tape** | Aigus étouffés, image resserrée |
+
+- **5 réglages** : **Low** et **High** (±6 dB), **Glue** (compression qui soude le mix), **Loudness** (volume perçu, jusqu'à environ 4 dB de plus que Clean) et **Width** (de mono à 200 % de largeur stéréo). Double-clic pour revenir à la valeur d'origine.
+- **Analyseur de spectre en direct** du grave à l'aigu, avec **crête** et **niveau moyen (RMS)** en dB, et un voyant **CLIP** qui s'allume si la sortie touche le maximum.
+- Chaîne master : égaliseur, largeur stéréo, compresseur de liaison, limiteur, puis écrêtage doux qui arrondit les crêtes au lieu de les couper. Le plafond de sortie est d'environ −0,9 dB.
+- Le mastering s'applique aussi aux **exports WAV et MP3**.
 
 ### 8. Patterns et ligne du temps (Song)
 
@@ -195,6 +215,32 @@ La boucle devient un **morceau complet**, comme dans la *playlist* des logiciels
 - Chaque bloc montre la couleur de son pattern et un aperçu de son kick et de sa caisse claire.
 - La durée du morceau (en mesures et en minutes) s'affiche en direct.
 
+**Pattern FX : automations**
+
+Chaque pattern peut porter une automation sur **tout le mix** pendant qu'il joue :
+
+| Pattern FX | Effet |
+|---|---|
+| **Filter opens** | Le son part étouffé et s'ouvre jusqu'à la fin du pattern |
+| **Filter closes** | L'inverse : le son s'assombrit |
+| **High-pass build** | Les basses disparaissent peu à peu : la tension monte avant le drop |
+| **Fade in** / **Fade out** | Fondu d'entrée ou de sortie |
+
+Sur la ligne du temps, un bloc qui porte une automation est marqué d'un **~**.
+
+**Transition FX**
+
+Quatre effets fabriqués sur place, ajoutés au pattern en cours comme un sample, déjà calés au bon endroit :
+
+| Effet | Placement | Usage |
+|---|---|---|
+| **Riser** | sur toute la longueur du pattern | Souffle qui monte avant un drop |
+| **Reverse cymbal** | sur la dernière mesure | Cymbale inversée qui aspire vers la partie suivante |
+| **Downlifter** | au début | Souffle qui retombe après un drop |
+| **Impact** | au début | Grosse frappe grave pour marquer une nouvelle partie |
+
+Ils suivent le tempo et se règlent ensuite comme n'importe quel sample : volume, réverb, découpe, pitch.
+
 **Make a song from this loop**
 
 À partir de ta boucle, qui devient le **Drop**, Beat Studio fabrique :
@@ -203,7 +249,7 @@ La boucle devient un **morceau complet**, comme dans la *playlist* des logiciels
 |---|---|
 | **Intro** | charlestons, clap et percussions, accords ; ni kick, ni basse |
 | **Break** | accords et mélodie seuls, sans batterie |
-| **Build-up** | charlestons, clap, accords et mélodie, **roulement de caisse claire** sur la dernière mesure |
+| **Build-up** (4 mesures) | charlestons, clap, accords et mélodie, **roulement de caisse claire** sur la dernière mesure, **riser** et automation **High-pass build** |
 
 Puis il les arrange en un morceau de **48 mesures** :
 
@@ -250,6 +296,17 @@ Il ne reste qu'à retoucher.
 3. Onglet **Synth**, piste Lead : preset *Euphoric supersaw* ou *Raw screech*.
 4. **Mixer** : sidechain sur le lead et le pad pour laisser respirer le kick.
 
+**Réussir une montée avant le drop**
+1. Onglet **Song**, sélectionne le pattern *Build-up* (ou crée-le avec **Clone**).
+2. **Pattern FX** : *High-pass build*.
+3. **Transition FX** : **Riser**, puis **Reverse cymbal**.
+4. Sur le pattern *Drop*, ajoute un **Impact** pour marquer l'arrivée.
+
+**Finir le son avant l'export**
+1. Onglet **Mixer**, section **Master** : choisis *Club* ou *Hard dance*.
+2. Lance la lecture et regarde l'analyseur : le voyant **CLIP** doit rester éteint la plupart du temps.
+3. Ajuste **Width** et **Loudness** à l'oreille, puis exporte.
+
 **Passer d'une boucle à un morceau**
 1. Quand la boucle te plaît : onglet **Song**, puis **Make a song from this loop**.
 2. Retouche chaque partie : touche le bloc *Break* sur la ligne du temps, puis change ses notes dans le piano roll.
@@ -291,7 +348,7 @@ L'interface **s'adapte toute seule** à l'écran.
 
 ## Application Android
 
-**[⬇ Télécharger BeatStudio.apk](BeatStudio.apk)** : version 1.3, environ 160 Ko, Android 5 à Android 16.
+**[⬇ Télécharger BeatStudio.apk](BeatStudio.apk)** : version 1.4, environ 165 Ko, Android 5 à Android 16.
 
 - **Fonctionne hors ligne**, export MP3 compris : tout est embarqué dans l'appli.
 - Les exports et projets passent par la fenêtre **Enregistrer sous** d'Android : tu choisis le dossier.
@@ -351,7 +408,9 @@ Une petite vibration confirme l'appui long.
 | Morceau | patterns multiples, ligne du temps à 6 pistes |
 | Boucles | 1, 2 ou 4 mesures |
 | Effets | distorsion 4 types, EQ 2 bandes, filtre DJ, réverb à convolution, delay ping-pong, sidechain |
-| Master | compresseur, limiteur, écrêtage doux |
+| Master | 7 presets de mastering, EQ grave et aigu, largeur stéréo, glue, loudness, limiteur, écrêtage doux, analyseur de spectre et crêtemètre |
+| Automations | 5 Pattern FX : filtre qui s'ouvre ou se ferme, montée passe-haut, fondus |
+| Effets de transition | riser, cymbale inversée, downlifter, impact |
 | Export | WAV 24 bits / 44,1 kHz, MP3 320 kbps |
 | Import | WAV, MP3, OGG, FLAC, M4A |
 | Navigateurs | Firefox et navigateurs basés sur Chromium (Chrome, Edge, Brave, Opera) |
@@ -388,6 +447,7 @@ Beat Studio est léger : une page d'environ 100 Ko, sans framework. Un PC de bur
 ## Limites connues
 
 - Pas d'enregistrement au micro. Pour le chant, enregistre-le dans un autre logiciel et importe le fichier comme sample.
+- 8 samples maximum par projet, effets de transition compris.
 - Les samples ne sont pas inclus dans le fichier projet : sur un autre appareil, il faut les réimporter.
 - Le MP3 ajoute toujours un court silence au début et à la fin ; pour une boucle parfaite, prends le WAV.
 - L'export d'un long morceau prend du temps sur un appareil modeste : un pourcentage indique l'avancement.
